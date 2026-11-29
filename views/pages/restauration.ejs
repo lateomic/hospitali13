@@ -1,0 +1,38 @@
+<%- include('../partials/page-hero', { crumbs, kicker: 'Repas', heading: 'Restauration', lede: 'Cinq temps de repas sont prévus. Aucun n\'est servi aujourd\'hui.' }) %>
+<section class="section">
+  <div class="wrap">
+    <%- include('../partials/flag') %>
+    <div class="sheet-wrap">
+      <table class="sheet">
+        <caption>Horaires officiels prévisionnels.</caption>
+        <thead><tr><th>Horaire</th><th>Repas</th></tr></thead>
+        <tbody>
+          <% meals.forEach((meal) => { %>
+            <tr>
+              <td data-label="Horaire"><%= meal.time_label %></td>
+              <td data-label="Repas"><span class="meal-label"><span class="pico"><%- icon(meal.icon) %></span><%= meal.name %></span></td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+    <h2 class="stack-top">Nos besoins alimentaires</h2>
+    <p>Catégories de collecte. Les quantités restent vides tant qu'elles ne sont pas confirmées.</p>
+    <% groups.forEach((group) => { %>
+      <h3><%= group.label %></h3>
+      <div class="card-grid">
+        <% group.items.forEach((item) => { %>
+          <article class="need-card">
+            <h3><%= item.title %></h3>
+            <p><%= item.description %></p>
+            <p>Quantité : <%= item.quantity || 'Non précisée' %></p>
+            <p>Statut : <%= label(statuses, item.status) %></p>
+          </article>
+        <% }) %>
+      </div>
+    <% }) %>
+    <p><a class="btn btn-primary" href="/contact?categorie=don-alimentaire&sujet=Don%20alimentaire">Faire un don alimentaire</a></p>
+    <h2>Collecte, stockage, conservation</h2>
+    <div class="prose"><%- rich(settings.food_info) %></div>
+  </div>
+</section>

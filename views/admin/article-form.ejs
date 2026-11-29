@@ -1,0 +1,32 @@
+<% const item = article || {}; %>
+<header class="admin-head"><h1><%= item.id ? item.title : 'Nouvel article' %></h1></header>
+<% if (errors.length) { %><div class="form-alert" role="alert"><ul><% errors.forEach((error) => { %><li><%= error.message %></li><% }) %></ul></div><% } %>
+<form class="form-grid panel" method="post" action="<%= item.id ? '/admin/actualites/' + item.id : '/admin/actualites' %>" enctype="multipart/form-data">
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+  <div class="field"><label for="title">Titre</label><input id="title" name="title" required value="<%= item.title || '' %>" <%= canEdit ? '' : 'disabled' %>></div>
+  <div class="field"><label for="slug">Identifiant d'URL</label><input id="slug" name="slug" value="<%= item.slug || '' %>" <%= canEdit ? '' : 'disabled' %>></div>
+  <div class="field"><label for="category">Catégorie</label>
+    <select id="category" name="category" <%= canEdit ? '' : 'disabled' %>><% categories.forEach(([code, text]) => { %><option value="<%= code %>" <%= item.category === code ? 'selected' : '' %>><%= text %></option><% }) %></select>
+  </div>
+  <div class="field"><label for="status">Statut</label>
+    <select id="status" name="status" <%= canEdit ? '' : 'disabled' %>>
+      <option value="draft" <%= item.status !== 'published' ? 'selected' : '' %>>Brouillon</option>
+      <option value="published" <%= item.status === 'published' ? 'selected' : '' %>>Publié</option>
+    </select>
+  </div>
+  <div class="field"><label for="excerpt">Chapô</label><textarea id="excerpt" name="excerpt" <%= canEdit ? '' : 'disabled' %>><%= item.excerpt || '' %></textarea></div>
+  <div class="field"><label for="content">Texte</label><textarea id="content" name="content" <%= canEdit ? '' : 'disabled' %>><%= item.content || '' %></textarea><p>Paragraphes séparés par une ligne vide. **gras**. [texte](https://lien). Pas de HTML.</p></div>
+  <% if (canEdit) { %>
+    <div class="field"><label for="cover">Image de couverture</label><input id="cover" name="cover" type="file" accept="image/jpeg,image/png,image/webp,image/gif"></div>
+    <div class="field"><label for="cover_alt">Texte alternatif</label><input id="cover_alt" name="cover_alt" value="<%= item.cover_alt || '' %>"></div>
+    <% if (item.cover_path) { %><label class="check"><input type="checkbox" name="remove_cover" value="1"> Retirer l'image</label><% } %>
+    <button class="btn btn-primary" type="submit">Enregistrer</button>
+  <% } %>
+</form>
+<% if (item.id && canEdit) { %>
+  <form method="post" action="/admin/actualites/<%= item.id %>/supprimer" data-confirm="Supprimer cet article ?">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <button class="btn btn-line" type="submit">Supprimer</button>
+  </form>
+<% } %>
+<% if (item.status === 'published' && item.slug) { %><p><a href="/actualites/<%= item.slug %>">Voir sur le site</a></p><% } %>

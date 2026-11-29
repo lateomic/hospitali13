@@ -1,0 +1,183 @@
+<section class="hero">
+  <svg class="brush brush-top" viewBox="0 0 520 140" aria-hidden="true"><path d="M10 90C80 10 140 120 230 60s150-70 270 10" fill="none" stroke="#FF6900" stroke-width="28" stroke-linecap="round"/></svg>
+  <svg class="brush brush-bottom" viewBox="0 0 420 120" aria-hidden="true"><path d="M10 70c70 40 120-50 200-10s120 40 190-20" fill="none" stroke="#fff" stroke-width="18" stroke-linecap="round"/></svg>
+  <div class="wrap hero-grid">
+    <div>
+      <%- include('../partials/logo-slot', { src: settings.logo_hospitali, name: "HOSPITALI'13", variant: 'hospitali', alt: "HOSPITALI'13" }) %>
+      <p class="signature">ACCUEILLIR. PROTÉGER. ACCOMPAGNER.</p>
+      <h1>HOSPITALI'13</h1>
+      <p class="hero-lead"><%= heroText %></p>
+      <p class="porters"><%= portersText %></p>
+      <div class="actions">
+        <a class="btn btn-primary" href="/projet">Découvrir le projet</a>
+        <a class="btn btn-ghost" href="/rejoindre">Nous rejoindre</a>
+        <a class="btn btn-ghost" href="/soutenir">Soutenir le projet</a>
+      </div>
+    </div>
+    <figure class="hero-visual">
+      <% if (settings.hero_image) { %>
+        <img src="/medias/<%= settings.hero_image %>" alt="<%= settings.hero_image_alt || 'Visuel du projet HOSPITALI\'13' %>">
+      <% } else { %>
+        <img src="/assets/illustrations/solidarite.svg" alt="">
+        <figcaption>Illustration provisoire, libre de droits, sans visage identifiable. Elle sera remplacée par une photographie autorisée.</figcaption>
+      <% } %>
+    </figure>
+  </div>
+</section>
+<div class="wrap">
+  <ul class="counters" aria-label="Repères du projet">
+    <li><strong data-count="2">2</strong><span>associations porteuses</span></li>
+    <li><strong data-count="10">10</strong><span>espaces prévisionnels</span></li>
+    <li><strong data-count="9">9</strong><span>équipes opérationnelles prévues</span></li>
+    <% [['associations_engagees','associations partenaires'],['benevoles_mobilises','bénévoles mobilisés'],['personnes_accompagnees','personnes accompagnées'],['repas_distribues','repas distribués']].forEach(([key, text]) => { const value = indicators[key] && String(indicators[key].value || '').trim(); %>
+      <li>
+        <% if (value && /^\d+$/.test(value)) { %><strong data-count="<%= value %>"><%= value %></strong>
+        <% } else if (value) { %><strong><%= value %></strong>
+        <% } else { %><strong class="pending-value">À venir</strong><% } %>
+        <span><%= text %></span>
+      </li>
+    <% }) %>
+  </ul>
+  <p class="counter-note">Les quatre derniers indicateurs sont des résultats constatés. Ils restent « à venir » tant que les responsables ne les ont pas saisis.</p>
+</div>
+<section class="section">
+  <div class="wrap prose">
+    <p class="kicker">Le projet</p>
+    <h2>Un dispositif, pas une distribution isolée</h2>
+    <p>HOSPITALI'13 n'est pas une distribution alimentaire isolée, ni une maraude. C'est un dispositif prévisionnel de dix espaces complémentaires, pensé pour accueillir, protéger et accompagner des personnes en situation de précarité à Marseille.</p>
+    <p>Le projet est en développement. Aucun accueil n'est ouvert. Les horaires, les espaces et les services décrivent l'organisation envisagée.</p>
+    <p><a class="btn btn-navy" href="/projet">Lire le projet</a></p>
+  </div>
+</section>
+<section class="section tight">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">Le dispositif</p>
+      <h2>Dix espaces complémentaires</h2>
+      <p>Chaque espace a une fonction. Ensemble, ils forment un accueil structuré.</p>
+    </div>
+    <div class="card-grid dense">
+      <% spaces.forEach((space) => { %>
+        <a class="space-card" href="/espaces/<%= space.slug %>">
+          <span class="pico"><%- icon(space.icon) %></span>
+          <span class="space-index"><%= String(space.position).padStart(2, '0') %></span>
+          <h3><%= space.name %></h3>
+          <p><%= space.short_function %></p>
+          <span class="more">Voir la fiche</span>
+        </a>
+      <% }) %>
+    </div>
+  </div>
+</section>
+<section class="section tight">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">Prévisionnel</p>
+      <h2>Aperçu d'une journée type</h2>
+    </div>
+    <ol class="timeline">
+      <% slots.forEach((slot) => { %>
+        <li class="slot">
+          <p class="slot-time"><%= slot.time_label %></p>
+          <div><h3><%= slot.title %></h3></div>
+        </li>
+      <% }) %>
+    </ol>
+    <p><a class="btn btn-line" href="/journee">Voir la journée et les repas</a></p>
+  </div>
+</section>
+<section class="section tight">
+  <div class="wrap">
+    <div class="section-head"><p class="kicker">Les équipes</p><h2>Neuf équipes prévues</h2></div>
+    <div class="card-grid dense">
+      <% teams.forEach((team) => { %>
+        <article class="team-card">
+          <a class="stretch" href="/equipes/<%= team.slug %>">
+            <span class="pico"><%- icon(team.icon) %></span>
+            <h3><%= team.name %></h3>
+            <p><%= team.role_summary %></p>
+          </a>
+          <a class="btn btn-line" href="/rejoindre?equipe=<%= team.slug %>">Rejoindre cette équipe</a>
+        </article>
+      <% }) %>
+    </div>
+  </div>
+</section>
+<section class="section tight">
+  <div class="wrap">
+    <div class="section-head"><p class="kicker">Actualités</p><h2>Dernières informations</h2></div>
+    <% if (!articles.length) { %>
+      <p class="empty">Les actualités seront publiées ici. Aucun article n'est en ligne pour le moment.</p>
+    <% } else { %>
+      <div class="card-grid">
+        <% articles.forEach((article) => { %>
+          <a class="news-card" href="/actualites/<%= article.slug %>">
+            <p class="kicker"><%= formatDate(article.published_at) %></p>
+            <h3><%= article.title %></h3>
+            <% if (article.excerpt) { %><p><%= article.excerpt %></p><% } %>
+          </a>
+        <% }) %>
+      </div>
+    <% } %>
+  </div>
+</section>
+<section class="section tight">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">Besoins</p>
+      <h2><%= needsMode === 'urgent' ? 'Besoins prioritaires' : 'Besoins identifiés' %></h2>
+      <% if (needsMode !== 'urgent') { %><p>Les priorités ne sont pas encore classées. Les quantités restent en attente.</p><% } %>
+    </div>
+    <div class="card-grid">
+      <% homeNeeds.forEach((need) => { %>
+        <a class="need-card" href="/besoins/<%= need.slug %>">
+          <h3><%= need.title %></h3>
+          <p><%= label([['en_attente','En attente'],['urgent','Besoin urgent'],['important','Besoin important'],['couvert','Besoin couvert']], need.status) %></p>
+        </a>
+      <% }) %>
+    </div>
+    <p><a class="btn btn-line" href="/besoins">Tous les besoins</a></p>
+  </div>
+</section>
+<section class="section tight">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">Porteurs</p>
+      <h2>Les deux associations, au même titre</h2>
+      <p>Les deux associations portent le projet au même titre.</p>
+    </div>
+    <%- include('../partials/assoc-cards', { associations }) %>
+  </div>
+</section>
+<section class="section tight">
+  <div class="wrap">
+    <div class="section-head"><p class="kicker">Partenaires</p><h2>Partenaires du projet</h2></div>
+    <% if (!partners.length) { %>
+      <p class="empty">Les partenaires seront affichés ici après confirmation. Aucun logo n'est publié sans autorisation.</p>
+    <% } else { %>
+      <ul class="toc">
+        <% partners.forEach((partner) => { %>
+          <li><a href="/partenaires"><%= partner.name %></a></li>
+        <% }) %>
+      </ul>
+    <% } %>
+    <p><a href="/partenaires">Voir la page partenaires</a></p>
+  </div>
+</section>
+<%- include('../partials/cta') %>
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">Écrire</p>
+      <h2>Accès rapide</h2>
+      <p>Un message court suffit. Le formulaire complet est sur la page contact.</p>
+    </div>
+    <form class="panel form-grid" method="post" action="/contact">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <input type="hidden" name="quick" value="1">
+      <%- include('../partials/contact-fields', { form, errors, contactCategories, compact: true }) %>
+      <button class="btn btn-primary" type="submit">Envoyer le message</button>
+      <p><a href="/contact">Formulaire complet</a></p>
+    </form>
+  </div>
+</section>

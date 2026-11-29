@@ -1,0 +1,23 @@
+<header class="admin-head"><h1><%= team.name %></h1></header>
+<% if (!canEdit) { %><p class="notice">Consultation : les modifications sont désactivées pour ce compte.</p><% } %>
+<% if (errors.length) { %><div class="form-alert" role="alert"><ul><% errors.forEach((error) => { %><li><%= error.message %></li><% }) %></ul></div><% } %>
+<form class="form-grid panel" method="post" action="/admin/equipes/<%= team.id %>">
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+  <% if (structure) { %>
+    <div class="field"><label for="name">Nom</label><input id="name" name="name" value="<%= team.name %>" <%= canEdit ? '' : 'disabled' %>></div>
+    <div class="field"><label for="slug">Identifiant d'URL</label><input id="slug" name="slug" value="<%= team.slug %>" <%= canEdit ? '' : 'disabled' %>></div>
+    <div class="field"><label for="position">Ordre</label><input id="position" name="position" type="number" value="<%= team.position %>" <%= canEdit ? '' : 'disabled' %>></div>
+    <div class="field"><label for="icon">Icône</label><input id="icon" name="icon" value="<%= team.icon %>" <%= canEdit ? '' : 'disabled' %>></div>
+  <% } %>
+  <div class="field"><label for="role_summary">Rôle</label><textarea id="role_summary" name="role_summary" <%= canEdit ? '' : 'disabled' %>><%= team.role_summary %></textarea></div>
+  <div class="field"><label for="missions">Missions</label><textarea id="missions" name="missions" <%= canEdit ? '' : 'disabled' %>><%= team.missions %></textarea></div>
+  <div class="field"><label for="human_needs">Besoins humains</label><textarea id="human_needs" name="human_needs" <%= canEdit ? '' : 'disabled' %>><%= team.human_needs %></textarea></div>
+  <div class="field"><label for="skills">Compétences</label><textarea id="skills" name="skills" <%= canEdit ? '' : 'disabled' %>><%= team.skills %></textarea></div>
+  <div class="field"><label for="materials">Matériel</label><textarea id="materials" name="materials" <%= canEdit ? '' : 'disabled' %>><%= team.materials %></textarea></div>
+  <div class="field"><label for="manager_name">Responsable désigné</label><input id="manager_name" name="manager_name" value="<%= team.manager_name || '' %>" placeholder="Laisser vide si personne n'est désignée" <%= canEdit ? '' : 'disabled' %>></div>
+  <% if (structure) { %>
+    <label class="check"><input type="hidden" name="published" value="0"><input type="checkbox" name="published" value="1" <%= team.published ? 'checked' : '' %> <%= canEdit ? '' : 'disabled' %>> Publiée sur le site</label>
+  <% } %>
+  <% if (canEdit) { %><button class="btn btn-primary" type="submit">Enregistrer</button><% } %>
+</form>
+<p><a href="/equipes/<%= team.slug %>">Voir sur le site</a></p>

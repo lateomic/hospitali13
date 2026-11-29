@@ -1,0 +1,21 @@
+<%- include('../partials/page-hero', { crumbs, kicker: 'Dispositif', heading: 'Les dix espaces', lede: 'Dix fonctions complémentaires. Les fiches décrivent l\'organisation envisagée.' }) %>
+<section class="section">
+  <div class="wrap">
+    <%- include('../partials/flag') %>
+    <div class="card-grid dense">
+      <% spaces.forEach((space) => { %>
+        <a class="space-card" href="/espaces/<%= space.slug %>">
+          <span class="pico"><%- icon(space.icon) %></span>
+          <span class="space-index"><%= String(space.position).padStart(2, '0') %></span>
+          <h3><%= space.name %></h3>
+          <p><%= space.short_function %></p>
+          <span class="more">Voir la fiche</span>
+        </a>
+      <% }) %>
+    </div>
+    <div class="plan-placeholder stack-top">
+      <h2>Plan du lieu</h2>
+      <p>Plan interactif à venir. Il sera publié lorsque l'implantation des espaces sera arrêtée. Ce cadre n'est pas un plan cliquable.</p>
+    </div>
+  </div>
+</section>

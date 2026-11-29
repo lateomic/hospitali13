@@ -1,0 +1,21 @@
+<header class="admin-head">
+  <h1>Besoins</h1>
+  <% if (canEdit) { %><a class="btn btn-primary" href="/admin/besoins/nouveau?board=<%= board %>">Ajouter</a><% } %>
+</header>
+<div class="filters">
+  <a class="btn <%= board === 'dispositif' ? 'btn-navy' : 'btn-line' %>" href="/admin/besoins?board=dispositif">Dispositif</a>
+  <a class="btn <%= board === 'restauration' ? 'btn-navy' : 'btn-line' %>" href="/admin/besoins?board=restauration">Restauration</a>
+</div>
+<table class="data-table">
+  <thead><tr><th>Intitulé</th><th>Catégorie</th><th>Statut</th><th>Quantité</th></tr></thead>
+  <tbody>
+    <% rows.forEach((item) => { %>
+      <tr>
+        <td data-label="Intitulé"><a href="/admin/besoins/<%= item.id %>"><%= item.title %></a></td>
+        <td data-label="Catégorie"><%= item.category %></td>
+        <td data-label="Statut"><%= label(statuses, item.status) %></td>
+        <td data-label="Quantité"><%= item.quantity || 'Non précisée' %></td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>

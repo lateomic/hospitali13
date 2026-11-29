@@ -1,0 +1,48 @@
+<footer class="site-footer">
+  <div class="wrap">
+    <% const statusLine = settings.status_line || (phaseOpen ? '' : "Projet en développement. Aucun accueil n'est ouvert."); %>
+    <% if (statusLine) { %><p class="footer-status"><%= statusLine %></p><% } %>
+    <p class="tagline">Deux associations. Une ambition commune. Une mobilisation collective.</p>
+    <div class="footer-grid">
+      <div>
+        <p><strong>HOSPITALI'13</strong><br>ESPOIR JEUNE13 · TEAM N'JOY<br>Marseille</p>
+        <p>ACCUEILLIR. PROTÉGER. ACCOMPAGNER.</p>
+      </div>
+      <div>
+        <h2>Le projet</h2>
+        <ul>
+          <li><a href="/projet">Présentation</a></li>
+          <li><a href="/espaces">Les espaces</a></li>
+          <li><a href="/journee">Journée type</a></li>
+          <li><a href="/equipes">Les équipes</a></li>
+          <li><a href="/actualites">Actualités</a></li>
+          <li><a href="/transparence">Transparence</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>S'engager</h2>
+        <ul>
+          <li><a href="/rejoindre">Nous rejoindre</a></li>
+          <li><a href="/soutenir">Soutenir le projet</a></li>
+          <li><a href="/besoins">Nos besoins</a></li>
+          <li><a href="/restauration">Restauration</a></li>
+          <li><a href="/vestiaire">Vestiaire</a></li>
+          <li><a href="/contact">Contact</a></li>
+        </ul>
+        <h2>Contact</h2>
+        <p>
+          <% if (settings.contact_email) { %><a href="mailto:<%= settings.contact_email %>"><%= settings.contact_email %></a><br><% } else { %>E-mail : à venir<br><% } %>
+          <% if (settings.contact_phone) { %><%= settings.contact_phone %><br><% } else { %>Téléphone : à venir<br><% } %>
+          <% if (settings.contact_address) { %><%= settings.contact_address %><% } else { %>Adresse : à venir<% } %>
+        </p>
+      </div>
+    </div>
+    <div class="legal-bar">
+      <span>© <%= year %> HOSPITALI'13</span>
+      <a href="/mentions-legales">Mentions légales</a>
+      <a href="/confidentialite">Politique de confidentialité</a>
+      <a href="/partenaires#espoir-jeune13">ESPOIR JEUNE13</a>
+      <a href="/partenaires#team-njoy">TEAM N'JOY</a>
+    </div>
+  </div>
+</footer>

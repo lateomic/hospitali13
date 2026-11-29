@@ -1,0 +1,24 @@
+<%- include('../partials/page-hero', { crumbs, kicker: categoryLabel, heading: need.title, lede: label(statuses, need.status) }) %>
+<section class="section">
+  <div class="wrap prose">
+    <%- include('../partials/flag') %>
+    <h2>Description</h2>
+    <%- rich(need.description) || '<p class="pending">Description à compléter.</p>' %>
+    <h2>Quantité</h2>
+    <p><%= need.quantity || 'Non précisée' %></p>
+    <h2>Priorité</h2>
+    <p><%= need.priority ? label(priorities, need.priority) : 'Non définie' %></p>
+    <h2>Statut</h2>
+    <p><%= label(statuses, need.status) %></p>
+    <% if (need.category === 'vestimentaire') { %>
+      <h2>Acceptation</h2>
+      <p><%= label(acceptance, need.acceptance || '') || 'À préciser' %></p>
+      <h2>Stock</h2>
+      <p><%= label(stocks, need.stock_status || 'non_renseigne') %></p>
+      <% if (need.unsuitable) { %><h2>Dons non adaptés</h2><p><%= need.unsuitable %></p><% } %>
+    <% } %>
+    <h2>Modalités de contribution</h2>
+    <%- rich(need.contribution) || '<p>Utiliser le formulaire de contact.</p>' %>
+    <p><a class="btn btn-primary" href="/contact?categorie=<%= need.category === 'alimentaire' ? 'don-alimentaire' : (need.category === 'humain' ? 'benevolat' : 'don-materiel') %>&sujet=<%= encodeURIComponent(need.title) %>">Contribuer</a></p>
+  </div>
+</section>

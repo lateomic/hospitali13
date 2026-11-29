@@ -1,0 +1,31 @@
+{
+  "name": "hospitali13",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Site officiel d'HOSPITALI'13, projet solidaire marseillais porté par ESPOIR JEUNE13 et TEAM N'JOY.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server/index.js",
+    "dev": "node --watch --disable-warning=ExperimentalWarning server/index.js",
+    "seed": "node --disable-warning=ExperimentalWarning server/seed.js",
+    "create-admin": "node --disable-warning=ExperimentalWarning server/create-admin.js",
+    "backup": "node --disable-warning=ExperimentalWarning server/backup.js",
+    "og": "node server/og-image.js",
+    "test": "node --disable-warning=ExperimentalWarning tests/smoke.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "compression": "^1.8.2",
+    "dotenv": "^18.0.10",
+    "ejs": "^7.0.2",
+    "express": "^4.22.3",
+    "express-rate-limit": "^8.7.5",
+    "express-session": "^1.19.0",
+    "helmet": "^8.3.0",
+    "multer": "^2.5.0",
+    "nodemailer": "^10.6.1"
+  }
+}

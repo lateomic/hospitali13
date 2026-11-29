@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 640" role="img" aria-labelledby="title desc">
+  <title id="title">Illustration provisoire de solidarité</title>
+  <desc id="desc">Silhouettes abstraites sans visage, réunies autour d'une table. Visuel de remplacement, sans personne identifiable.</desc>
+  <rect width="800" height="640" rx="36" fill="#082344"/>
+  <path d="M-20 90c120-40 180 30 280-10 90-36 150 20 260-20 80-30 160 10 250-30" fill="none" stroke="#FF6900" stroke-width="28" stroke-linecap="round" opacity=".9"/>
+  <path d="M40 560c140 40 220-30 340 10 110 36 180-20 300 24" fill="none" stroke="#fff" stroke-width="18" stroke-linecap="round" opacity=".35"/>
+  <ellipse cx="400" cy="430" rx="250" ry="36" fill="#12315f"/>
+  <rect x="210" y="300" width="380" height="22" rx="11" fill="#f4f7fb"/>
+  <rect x="250" y="278" width="70" height="22" rx="8" fill="#FF6900"/>
+  <rect x="360" y="278" width="46" height="22" rx="8" fill="#fff"/>
+  <rect x="430" y="278" width="70" height="22" rx="8" fill="#FF6900"/>
+  <g fill="#f4f7fb">
+    <circle cx="180" cy="250" r="36"/>
+    <path d="M120 390c8-70 36-100 60-100s52 30 60 100"/>
+    <circle cx="400" cy="220" r="40"/>
+    <path d="M330 400c10-86 42-120 70-120s60 34 70 120"/>
+    <circle cx="620" cy="255" r="34"/>
+    <path d="M566 392c8-64 32-92 54-92s46 28 54 92"/>
+  </g>
+  <path d="M150 250c18 28 46 28 64 0" fill="none" stroke="#082344" stroke-width="6" stroke-linecap="round"/>
+  <path d="M368 220c20 32 52 32 72 0" fill="none" stroke="#082344" stroke-width="6" stroke-linecap="round"/>
+  <path d="M592 255c16 26 42 26 58 0" fill="none" stroke="#082344" stroke-width="6" stroke-linecap="round"/>
+  <rect x="292" y="430" width="70" height="46" rx="10" fill="#FF6900"/>
+  <rect x="438" y="430" width="54" height="36" rx="10" fill="#fff" opacity=".85"/>
+</svg>

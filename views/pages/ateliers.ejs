@@ -1,0 +1,29 @@
+<%- include('../partials/page-hero', { crumbs, kicker: 'Lien social', heading: 'Ateliers et accompagnement', lede: 'Des temps pour rythmer les journées, favoriser les échanges et orienter vers les professionnels compétents.' }) %>
+<section class="section">
+  <div class="wrap">
+    <%- include('../partials/flag') %>
+    <aside class="notice">L'aide sociale, administrative ou de santé présentée ici est une orientation et une coordination avec des professionnels compétents. HOSPITALI'13 n'est pas un établissement de santé ni un service social institutionnel.</aside>
+    <h2>Programmés</h2>
+    <% if (!programmed.length) { %><p class="empty">Aucune activité n'est programmée à ce jour.</p><% } %>
+    <div class="card-grid">
+      <% programmed.forEach((activity) => { %>
+        <a class="news-card" href="/ateliers/<%= activity.slug %>">
+          <span class="badge">Programmé</span>
+          <h3><%= activity.title %></h3>
+          <p><%= activity.schedule_label %></p>
+        </a>
+      <% }) %>
+    </div>
+    <h2>Envisagés</h2>
+    <p>Les propositions suivantes ne sont pas datées.</p>
+    <div class="card-grid">
+      <% envisaged.forEach((activity) => { %>
+        <a class="news-card" href="/ateliers/<%= activity.slug %>">
+          <span class="badge badge-wait">Envisagé</span>
+          <h3><%= activity.title %></h3>
+          <p><%= label(categories, activity.category) %></p>
+        </a>
+      <% }) %>
+    </div>
+  </div>
+</section>

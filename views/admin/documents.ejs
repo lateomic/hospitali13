@@ -1,0 +1,45 @@
+<header class="admin-head"><h1>Documents</h1></header>
+<% if (canEdit) { %>
+  <form class="form-grid panel" method="post" action="/admin/documents" enctype="multipart/form-data">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <div class="field"><label for="title">Titre</label><input id="title" name="title" required></div>
+    <div class="field"><label for="category">Catégorie</label>
+      <select id="category" name="category"><% categories.forEach(([code, text]) => { %><option value="<%= code %>"><%= text %></option><% }) %></select>
+    </div>
+    <div class="field"><label for="description">Description</label><textarea id="description" name="description"></textarea></div>
+    <div class="field"><label for="document">Fichier PDF ou image</label><input id="document" name="document" type="file" accept="application/pdf,image/jpeg,image/png,image/webp"></div>
+    <label class="check"><input type="hidden" name="published" value="0"><input type="checkbox" name="published" value="1"> Publier</label>
+    <button class="btn btn-primary" type="submit">Ajouter</button>
+  </form>
+<% } %>
+<table class="data-table stack-top">
+  <thead><tr><th>Titre</th><th>Catégorie</th><th>Publication</th><th></th></tr></thead>
+  <tbody>
+    <% rows.forEach((item) => { %>
+      <tr>
+        <td data-label="Titre"><%= item.title %></td>
+        <td data-label="Catégorie"><%= label(categories, item.category) %></td>
+        <td data-label="Publication">
+          <% if (canEdit) { %>
+            <form method="post" action="/admin/documents/<%= item.id %>">
+              <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+              <input type="hidden" name="title" value="<%= item.title %>">
+              <input type="hidden" name="category" value="<%= item.category %>">
+              <input type="hidden" name="description" value="<%= item.description || '' %>">
+              <label class="check"><input type="hidden" name="published" value="0"><input type="checkbox" name="published" value="1" <%= item.published ? 'checked' : '' %>> Publié</label>
+              <button type="submit">Mettre à jour</button>
+            </form>
+          <% } else { %><%= item.published ? 'Publié' : 'Masqué' %><% } %>
+        </td>
+        <td data-label="Actions">
+          <% if (canEdit) { %>
+            <form method="post" action="/admin/documents/<%= item.id %>/supprimer" data-confirm="Supprimer ce document ?">
+              <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+              <button type="submit">Supprimer</button>
+            </form>
+          <% } %>
+        </td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>

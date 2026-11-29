@@ -1,0 +1,29 @@
+<% const item = volunteer || {}; %>
+<header class="admin-head"><h1><%= item.id ? item.first_name + ' ' + item.last_name : 'Nouveau bénévole' %></h1></header>
+<% if (errors.length) { %><div class="form-alert" role="alert"><ul><% errors.forEach((error) => { %><li><%= error.message %></li><% }) %></ul></div><% } %>
+<form class="form-grid panel" method="post" action="<%= item.id ? '/admin/benevoles/' + item.id : '/admin/benevoles' %>">
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+  <div class="field"><label for="last_name">Nom</label><input id="last_name" name="last_name" required <%= canEdit ? '' : 'disabled' %> value="<%= item.last_name || '' %>"></div>
+  <div class="field"><label for="first_name">Prénom</label><input id="first_name" name="first_name" required <%= canEdit ? '' : 'disabled' %> value="<%= item.first_name || '' %>"></div>
+  <div class="field"><label for="email">E-mail</label><input id="email" name="email" type="email" required <%= canEdit ? '' : 'disabled' %> value="<%= item.email || '' %>"></div>
+  <div class="field"><label for="phone">Téléphone</label><input id="phone" name="phone" <%= canEdit ? '' : 'disabled' %> value="<%= item.phone || '' %>"></div>
+  <div class="field"><label for="skills">Compétences</label><textarea id="skills" name="skills" <%= canEdit ? '' : 'disabled' %>><%= item.skills || '' %></textarea></div>
+  <div class="field"><label for="availability">Disponibilités</label><textarea id="availability" name="availability" <%= canEdit ? '' : 'disabled' %>><%= item.availability || '' %></textarea></div>
+  <div class="field"><label for="team_id">Équipe</label>
+    <select id="team_id" name="team_id" <%= canEdit && can('people.write') ? '' : 'disabled' %>>
+      <option value="">Non assignée</option>
+      <% teams.forEach((team) => { %><option value="<%= team.id %>" <%= String(item.team_id || '') === String(team.id) ? 'selected' : '' %>><%= team.name %></option><% }) %>
+    </select>
+  </div>
+  <div class="field"><label for="status">Statut</label>
+    <select id="status" name="status" <%= canEdit ? '' : 'disabled' %>><% statuses.forEach(([code, text]) => { %><option value="<%= code %>" <%= item.status === code ? 'selected' : '' %>><%= text %></option><% }) %></select>
+  </div>
+  <div class="field"><label for="notes">Notes internes</label><textarea id="notes" name="notes" <%= canEdit ? '' : 'disabled' %>><%= item.notes || '' %></textarea></div>
+  <% if (canEdit) { %><button class="btn btn-primary" type="submit">Enregistrer</button><% } %>
+</form>
+<% if (item.id && canDelete) { %>
+  <form method="post" action="/admin/benevoles/<%= item.id %>/supprimer" data-confirm="Supprimer cette fiche bénévole ?">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <button class="btn btn-line" type="submit">Supprimer</button>
+  </form>
+<% } %>

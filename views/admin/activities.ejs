@@ -1,0 +1,13 @@
+<header class="admin-head"><h1>Ateliers</h1><% if (canEdit) { %><a class="btn btn-primary" href="/admin/ateliers/nouveau">Ajouter</a><% } %></header>
+<table class="data-table">
+  <thead><tr><th>Titre</th><th>Statut</th><th>Publication</th></tr></thead>
+  <tbody>
+    <% rows.forEach((item) => { %>
+      <tr>
+        <td data-label="Titre"><a href="/admin/ateliers/<%= item.id %>"><%= item.title %></a></td>
+        <td data-label="Statut"><%= item.status === 'programmed' ? 'Programmé' : 'Envisagé' %></td>
+        <td data-label="Publication"><%= item.published ? 'Publié' : 'Masqué' %></td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>

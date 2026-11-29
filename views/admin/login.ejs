@@ -1,0 +1,12 @@
+<p class="kicker">Administration</p>
+<h1>Connexion</h1>
+<p>Espace réservé aux personnes habilitées par ESPOIR JEUNE13 et TEAM N'JOY.</p>
+<% if (noUsers) { %><p class="notice">Aucun compte n'est configuré. Sur le serveur, exécutez <strong>npm run create-admin</strong> avec les variables décrites dans le README. Aucun mot de passe par défaut n'existe.</p><% } %>
+<% if (error) { %><p class="form-alert" role="alert"><%= error %></p><% } %>
+<form class="form-grid" method="post" action="/admin/connexion">
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+  <div class="field"><label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="username" required value="<%= email || '' %>"></div>
+  <div class="field"><label for="password">Mot de passe</label><input id="password" name="password" type="password" autocomplete="current-password" required></div>
+  <button class="btn btn-primary" type="submit">Se connecter</button>
+</form>
+<p><a href="/">Retour au site</a></p>

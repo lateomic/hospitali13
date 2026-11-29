@@ -1,0 +1,21 @@
+<header class="admin-head"><h1><%= association.name %></h1></header>
+<p>Cette fiche a le même poids que l'autre association porteuse. Ne saisissez que des éléments fournis par l'association.</p>
+<% if (errors.length) { %><div class="form-alert" role="alert"><ul><% errors.forEach((error) => { %><li><%= error.message %></li><% }) %></ul></div><% } %>
+<form class="form-grid panel" method="post" action="/admin/associations/<%= association.id %>" enctype="multipart/form-data">
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+  <div class="field"><label for="name">Nom</label><input id="name" name="name" required value="<%= association.name %>" <%= canEdit ? '' : 'disabled' %>></div>
+  <div class="field"><label for="presentation">Présentation</label><textarea id="presentation" name="presentation" <%= canEdit ? '' : 'disabled' %>><%= association.presentation || '' %></textarea></div>
+  <div class="field"><label for="missions">Missions</label><textarea id="missions" name="missions" <%= canEdit ? '' : 'disabled' %>><%= association.missions || '' %></textarea></div>
+  <div class="field"><label for="website">Site</label><input id="website" name="website" value="<%= association.website || '' %>" <%= canEdit ? '' : 'disabled' %>></div>
+  <div class="field"><label for="facebook">Facebook</label><input id="facebook" name="facebook" value="<%= socials.facebook || '' %>" <%= canEdit ? '' : 'disabled' %>></div>
+  <div class="field"><label for="instagram">Instagram</label><input id="instagram" name="instagram" value="<%= socials.instagram || '' %>" <%= canEdit ? '' : 'disabled' %>></div>
+  <div class="field"><label for="autre">Autre lien</label><input id="autre" name="autre" value="<%= socials.autre || '' %>" <%= canEdit ? '' : 'disabled' %>></div>
+  <% if (canEdit) { %>
+    <div class="field"><label for="logo">Logo officiel</label><input id="logo" name="logo" type="file" accept="image/jpeg,image/png,image/webp,image/gif"></div>
+    <% if (association.logo_path) { %><label class="check"><input type="checkbox" name="remove_logo" value="1"> Retirer le logo</label><% } %>
+    <div class="field"><label for="photo">Photo</label><input id="photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp,image/gif"></div>
+    <div class="field"><label for="photo_alt">Texte alternatif de la photo</label><input id="photo_alt" name="photo_alt" value="<%= association.photo_alt || '' %>"></div>
+    <% if (association.photo_path) { %><label class="check"><input type="checkbox" name="remove_photo" value="1"> Retirer la photo</label><% } %>
+    <button class="btn btn-primary" type="submit">Enregistrer</button>
+  <% } %>
+</form>

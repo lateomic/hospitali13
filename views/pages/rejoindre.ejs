@@ -1,0 +1,40 @@
+<%- include('../partials/page-hero', { crumbs, kicker: 'Bénévolat', heading: 'Nous rejoindre', lede: 'Neuf équipes sont prévues. Une candidature est une demande, pas une acceptation.' }) %>
+<section class="section">
+  <div class="wrap">
+    <%- include('../partials/flag') %>
+    <p>Les présences ne sont pas encore planifiées. Le formulaire permet à la coordination d'étudier une proposition d'aide.</p>
+    <h2>Charte du bénévole</h2>
+    <%- include('../partials/document-slot', { doc: charte, labelText: 'Télécharger la charte', emptyText: 'Charte du bénévole : disponible prochainement.' }) %>
+    <form class="panel form-grid stack-top" method="post" action="/rejoindre">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <% if (errors.length) { %>
+        <div class="form-alert" role="alert">
+          <p>Le formulaire contient des erreurs.</p>
+          <ul><% errors.forEach((error) => { %><li><a href="#f-<%= error.field %>"><%= error.message %></a></li><% }) %></ul>
+        </div>
+      <% } %>
+      <div class="hp" aria-hidden="true"><label for="company">Société</label><input id="company" name="company" tabindex="-1" autocomplete="off"></div>
+      <div class="field"><label for="f-last_name">Nom</label><input id="f-last_name" name="last_name" autocomplete="family-name" required maxlength="80" value="<%= form.last_name || '' %>"></div>
+      <div class="field"><label for="f-first_name">Prénom</label><input id="f-first_name" name="first_name" autocomplete="given-name" required maxlength="80" value="<%= form.first_name || '' %>"></div>
+      <div class="field"><label for="f-email">E-mail</label><input id="f-email" name="email" type="email" autocomplete="email" required maxlength="160" value="<%= form.email || '' %>"></div>
+      <div class="field"><label for="f-phone">Téléphone <span class="pending">(facultatif)</span></label><input id="f-phone" name="phone" type="tel" autocomplete="tel" maxlength="30" value="<%= form.phone || '' %>"></div>
+      <div class="field"><label for="f-skills">Compétences</label><textarea id="f-skills" name="skills" maxlength="1000"><%= form.skills || '' %></textarea></div>
+      <div class="field"><label for="f-availability">Disponibilités</label><textarea id="f-availability" name="availability" maxlength="500"><%= form.availability || '' %></textarea></div>
+      <fieldset>
+        <legend>Équipes souhaitées</legend>
+        <div class="choices">
+          <% teams.forEach((team) => { %>
+            <label class="choice"><input type="checkbox" name="teams" value="<%= team.slug %>" <%= (form.teams || []).includes(team.slug) ? 'checked' : '' %>> <%= team.name %> — <%= team.role_summary %></label>
+          <% }) %>
+        </div>
+      </fieldset>
+      <div class="field"><label for="f-experience">Expérience</label><textarea id="f-experience" name="experience" maxlength="2000"><%= form.experience || '' %></textarea></div>
+      <div class="field"><label for="f-message">Message</label><textarea id="f-message" name="message" maxlength="4000"><%= form.message || '' %></textarea></div>
+      <div class="check">
+        <input id="f-consent" name="consent" type="checkbox" value="1" required <%= form.consent ? 'checked' : '' %>>
+        <label for="f-consent">J'accepte que HOSPITALI'13 conserve ces informations pour étudier ma candidature, conformément à la <a href="/confidentialite">politique de confidentialité</a>. Je peux en demander la suppression. Les données ne sont pas publiées.</label>
+      </div>
+      <button class="btn btn-primary" type="submit">Envoyer la candidature</button>
+    </form>
+  </div>
+</section>

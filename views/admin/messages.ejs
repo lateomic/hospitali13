@@ -1,0 +1,15 @@
+<header class="admin-head"><h1>Messages</h1></header>
+<table class="data-table">
+  <thead><tr><th>De</th><th>Catégorie</th><th>Statut</th><th>Date</th></tr></thead>
+  <tbody>
+    <% rows.forEach((item) => { %>
+      <tr>
+        <td data-label="De"><a href="/admin/messages/<%= item.id %>"><%= item.name %></a></td>
+        <td data-label="Catégorie"><%= item.category %></td>
+        <td data-label="Statut"><%= item.status %></td>
+        <td data-label="Date"><%= formatDateTime(item.created_at) %></td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>
+<% if (!rows.length) { %><p class="pending">Aucun message.</p><% } %>

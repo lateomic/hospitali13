@@ -1,0 +1,41 @@
+<%- include('../partials/page-hero', { crumbs, kicker: 'Espace ' + String(space.position).padStart(2, '0'), heading: space.name, lede: space.short_function }) %>
+<section class="section">
+  <div class="wrap prose">
+    <%- include('../partials/flag') %>
+    <% if (space.slug === 'sante') { %>
+      <aside class="notice">Cet espace n'est pas un établissement de santé. Il ne remplace ni les urgences ni un suivi médical. En cas d'urgence vitale, les numéros publics restent le 15, le 18 et le 112.</aside>
+    <% } %>
+    <% if (['espace-femmes', 'espace-hommes', 'repos'].includes(space.slug)) { %>
+      <aside class="notice">Ce lieu n'est pas présenté comme un hébergement agréé. Le cadre juridique devra être établi avec les autorités compétentes.<% if (!phaseOpen) { %> Aucune place n'est ouverte.<% } %></aside>
+    <% } %>
+    <% if (space.slug === 'solidarite') { %>
+      <aside class="notice">L'accompagnement proposé est une écoute et une orientation. Il ne remplace pas les travailleurs sociaux des institutions ni un service public.</aside>
+    <% } %>
+    <h2>Fonction</h2>
+    <p><%= space.short_function %></p>
+    <h2>Objectifs</h2>
+    <%- rich(space.objectives) || '<p class="pending">À préciser.</p>' %>
+    <h2>Organisation</h2>
+    <%- rich(space.organization) || '<p class="pending">À préciser.</p>' %>
+    <h2>Matériel nécessaire</h2>
+    <%- rich(space.materials) || '<p class="pending">À préciser. Aucune quantité n\'est affichée.</p>' %>
+    <h2>Équipe référente</h2>
+    <% if (space.team_slug) { %><p><a href="/equipes/<%= space.team_slug %>"><%= space.team_name %></a> — équipe référente prévue.</p><% } else { %><p class="pending">Équipe non désignée.</p><% } %>
+    <h2>Besoins spécifiques</h2>
+    <%- rich(space.specific_needs) || '<p class="pending">À préciser.</p>' %>
+    <h2>Galerie</h2>
+    <% if (!gallery.length) { %>
+      <p class="pending">Galerie disponible lorsque des visuels autorisés seront ajoutés. Aucune photo de personne accueillie n'est publiée sans autorisation.</p>
+    <% } else { %>
+      <div class="gallery">
+        <% gallery.forEach((image) => { %>
+          <figure><img src="/medias/<%= image.path %>" alt="<%= image.alt %>"><figcaption><%= image.alt %></figcaption></figure>
+        <% }) %>
+      </div>
+    <% } %>
+    <div class="pager">
+      <% if (previous) { %><a href="/espaces/<%= previous.slug %>">Espace précédent : <%= previous.name %></a><% } else { %><span></span><% } %>
+      <% if (next) { %><a href="/espaces/<%= next.slug %>">Espace suivant : <%= next.name %></a><% } %>
+    </div>
+  </div>
+</section>

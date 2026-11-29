@@ -1,0 +1,19 @@
+<%- include('../partials/page-hero', { crumbs, kicker: 'Organisation', heading: 'Les équipes', lede: 'Neuf équipes opérationnelles prévues. Les responsables ne sont indiqués que lorsqu\'ils sont désignés.' }) %>
+<section class="section">
+  <div class="wrap">
+    <%- include('../partials/flag') %>
+    <div class="card-grid dense">
+      <% teams.forEach((team) => { %>
+        <article class="team-card">
+          <a class="stretch" href="/equipes/<%= team.slug %>">
+            <span class="pico"><%- icon(team.icon) %></span>
+            <span class="space-index"><%= String(team.position).padStart(2, '0') %></span>
+            <h3><%= team.name %></h3>
+            <p><%= team.role_summary %></p>
+          </a>
+          <a class="btn btn-line" href="/rejoindre?equipe=<%= team.slug %>">Rejoindre cette équipe</a>
+        </article>
+      <% }) %>
+    </div>
+  </div>
+</section>

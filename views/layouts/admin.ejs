@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %> — Administration HOSPITALI'13</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="admin-body">
+  <div class="admin-shell">
+    <aside class="admin-sidebar" id="admin-nav">
+      <a class="brand" href="/admin"><%- include('../partials/logo-slot', { src: settings.logo_hospitali, name: "HOSPITALI'13", variant: 'hospitali', alt: "HOSPITALI'13", compact: true }) %></a>
+      <nav class="admin-nav" aria-label="Administration">
+        <% const links = [
+          ['/admin', 'Tableau de bord', true],
+          ['/admin/candidatures', 'Candidatures', can('people.read')],
+          ['/admin/benevoles', 'Bénévoles', can('people.read')],
+          ['/admin/equipes', 'Équipes', can('content.read')],
+          ['/admin/espaces', 'Espaces', can('content.read')],
+          ['/admin/planning', 'Planning', can('content.read')],
+          ['/admin/besoins', 'Besoins', can('content.read')],
+          ['/admin/ateliers', 'Ateliers', can('content.read')],
+          ['/admin/partenaires', 'Partenaires', can('content.read')],
+          ['/admin/actualites', 'Actualités', can('content.read')],
+          ['/admin/documents', 'Documents', can('content.read')],
+          ['/admin/messages', 'Messages', can('messages.read')],
+          ['/admin/indicateurs', 'Indicateurs', can('content.read')],
+          ['/admin/reglages', 'Réglages', can('settings.write')],
+          ['/admin/utilisateurs', 'Utilisateurs', can('users.read')],
+          ['/admin/journal', 'Journal', can('journal.read')],
+        ]; %>
+        <% links.forEach(([href, text, show]) => { if (!show) return; %>
+          <a href="<%= href %>" class="<%= currentPath === href || (href !== '/admin' && currentPath.startsWith(href)) ? 'is-active' : '' %>"><%= text %></a>
+        <% }) %>
+        <% if (user && user.role === 'super_admin') { %><a href="/admin/sauvegarde">Sauvegarde</a><% } %>
+      </nav>
+      <div class="admin-user">
+        <% if (user) { %>
+          <p><strong><%= user.display_name %></strong><br><%= label([['super_admin','Super administrateur'],['admin','Administrateur'],['team_lead',"Responsable d'équipe"],['editor','Éditeur'],['viewer','Consultation seule']], user.role) %></p>
+          <form method="post" action="/admin/deconnexion">
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+            <button class="btn btn-primary" type="submit">Se déconnecter</button>
+          </form>
+        <% } %>
+        <a href="/">Retour au site</a>
+      </div>
+    </aside>
+    <div class="admin-main">
+      <button class="admin-toggle btn btn-navy" type="button" aria-expanded="false" aria-controls="admin-nav">Menu administration</button>
+      <div id="confirmation"><%- include('../partials/flash') %></div>
+      <%- body %>
+    </div>
+  </div>
+  <script src="/js/admin.js" defer></script>
+</body>
+</html>

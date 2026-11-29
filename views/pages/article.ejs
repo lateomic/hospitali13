@@ -1,0 +1,8 @@
+<%- include('../partials/page-hero', { crumbs, kicker: label(categories, article.category) + ' · ' + formatDate(article.published_at), heading: article.title, lede: article.excerpt }) %>
+<article class="section">
+  <div class="wrap prose">
+    <% if (article.cover_path) { %><img class="cover" src="/medias/<%= article.cover_path %>" alt="<%= article.cover_alt %>"> <% } %>
+    <%- rich(article.content) %>
+    <p><a href="/actualites">Toutes les actualités</a></p>
+  </div>
+</article>

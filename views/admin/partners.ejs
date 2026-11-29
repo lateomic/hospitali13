@@ -1,0 +1,18 @@
+<header class="admin-head"><h1>Partenaires</h1><% if (canEdit) { %><a class="btn btn-primary" href="/admin/partenaires/nouveau">Ajouter un partenaire</a><% } %></header>
+<h2>Associations porteuses</h2>
+<ul><% associations.forEach((item) => { %><li><a href="/admin/associations/<%= item.id %>"><%= item.name %></a></li><% }) %></ul>
+<h2>Autres partenaires</h2>
+<table class="data-table">
+  <thead><tr><th>Nom</th><th>Catégorie</th><th>Statut</th><th>Logo autorisé</th></tr></thead>
+  <tbody>
+    <% rows.forEach((item) => { %>
+      <tr>
+        <td data-label="Nom"><a href="/admin/partenaires/<%= item.id %>"><%= item.name %></a></td>
+        <td data-label="Catégorie"><%= item.category %></td>
+        <td data-label="Statut"><%= item.status %></td>
+        <td data-label="Logo"><%= item.logo_authorized ? 'Oui' : 'Non' %></td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>
+<% if (!rows.length) { %><p class="pending">Aucun partenaire saisi.</p><% } %>

@@ -1,0 +1,45 @@
+<% const data = typeof draft !== 'undefined' && draft ? draft : settings; %>
+<header class="admin-head"><h1>Réglages</h1></header>
+<% if (errors.length) { %><div class="form-alert" role="alert"><ul><% errors.forEach((error) => { %><li><%= error.message %></li><% }) %></ul></div><% } %>
+<form class="form-grid panel" method="post" action="/admin/reglages" enctype="multipart/form-data">
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+  <h2>Phase du projet</h2>
+  <div class="field"><label for="project_phase">Phase</label>
+    <select id="project_phase" name="project_phase">
+      <option value="developpement" <%= data.project_phase !== 'ouvert' ? 'selected' : '' %>>En développement</option>
+      <option value="ouvert" <%= data.project_phase === 'ouvert' ? 'selected' : '' %>>Accueil réellement ouvert</option>
+    </select>
+  </div>
+  <label class="check"><input type="checkbox" name="confirm_open" value="1" <%= data.project_phase === 'ouvert' ? 'checked' : '' %>> Je confirme que l'accueil est réellement ouvert au public.</label>
+  <div class="field"><label for="status_line">Phrase de pied de page</label><input id="status_line" name="status_line" value="<%= data.status_line || '' %>"></div>
+  <h2>Annonce</h2>
+  <label class="check"><input type="hidden" name="banner_enabled" value="0"><input type="checkbox" name="banner_enabled" value="1" <%= data.banner_enabled === '1' ? 'checked' : '' %>> Afficher le bandeau</label>
+  <div class="field"><label for="banner_text">Texte</label><textarea id="banner_text" name="banner_text"><%= data.banner_text || '' %></textarea></div>
+  <div class="field"><label for="banner_link">Lien</label><input id="banner_link" name="banner_link" value="<%= data.banner_link || '' %>"></div>
+  <h2>Contact public</h2>
+  <div class="field"><label for="contact_email">E-mail</label><input id="contact_email" name="contact_email" value="<%= data.contact_email || '' %>"></div>
+  <div class="field"><label for="contact_phone">Téléphone</label><input id="contact_phone" name="contact_phone" value="<%= data.contact_phone || '' %>"></div>
+  <div class="field"><label for="contact_address">Adresse</label><textarea id="contact_address" name="contact_address"><%= data.contact_address || '' %></textarea></div>
+  <div class="field"><label for="privacy_email">E-mail confidentialité</label><input id="privacy_email" name="privacy_email" value="<%= data.privacy_email || '' %>"></div>
+  <h2>Réseaux</h2>
+  <div class="field"><label for="social_facebook">Facebook</label><input id="social_facebook" name="social_facebook" value="<%= data.social_facebook || '' %>"></div>
+  <div class="field"><label for="social_instagram">Instagram</label><input id="social_instagram" name="social_instagram" value="<%= data.social_instagram || '' %>"></div>
+  <div class="field"><label for="social_linkedin">LinkedIn</label><input id="social_linkedin" name="social_linkedin" value="<%= data.social_linkedin || '' %>"></div>
+  <div class="field"><label for="social_youtube">YouTube</label><input id="social_youtube" name="social_youtube" value="<%= data.social_youtube || '' %>"></div>
+  <h2>Visuels</h2>
+  <div class="field"><label for="logo">Logo HOSPITALI'13</label><input id="logo" name="logo" type="file" accept="image/jpeg,image/png,image/webp,image/gif"></div>
+  <% if (settings.logo_hospitali) { %><label class="check"><input type="checkbox" name="remove_logo" value="1"> Retirer le logo et revenir au provisoire</label><% } %>
+  <div class="field"><label for="hero">Photo du bandeau d'accueil</label><input id="hero" name="hero" type="file" accept="image/jpeg,image/png,image/webp,image/gif"></div>
+  <div class="field"><label for="hero_image_alt">Texte alternatif</label><input id="hero_image_alt" name="hero_image_alt" value="<%= data.hero_image_alt || '' %>"></div>
+  <% if (settings.hero_image) { %><label class="check"><input type="checkbox" name="remove_hero" value="1"> Retirer la photo</label><% } %>
+  <h2>Mentions</h2>
+  <div class="field"><label for="legal_editor">Éditeur</label><input id="legal_editor" name="legal_editor" value="<%= data.legal_editor || '' %>"></div>
+  <div class="field"><label for="legal_director">Direction de la publication</label><input id="legal_director" name="legal_director" value="<%= data.legal_director || '' %>"></div>
+  <div class="field"><label for="legal_siret">SIRET ou RNA</label><input id="legal_siret" name="legal_siret" value="<%= data.legal_siret || '' %>"></div>
+  <div class="field"><label for="legal_host">Hébergeur</label><textarea id="legal_host" name="legal_host"><%= data.legal_host || '' %></textarea></div>
+  <h2>Textes des pages</h2>
+  <div class="field"><label for="food_info">Restauration : collecte et conservation</label><textarea id="food_info" name="food_info"><%= data.food_info || '' %></textarea></div>
+  <div class="field"><label for="vestiaire_deposit">Vestiaire : dépôt</label><textarea id="vestiaire_deposit" name="vestiaire_deposit"><%= data.vestiaire_deposit || '' %></textarea></div>
+  <div class="field"><label for="vestiaire_refused">Vestiaire : dons non adaptés</label><textarea id="vestiaire_refused" name="vestiaire_refused"><%= data.vestiaire_refused || '' %></textarea></div>
+  <button class="btn btn-primary" type="submit">Enregistrer les réglages</button>
+</form>

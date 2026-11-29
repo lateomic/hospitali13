@@ -1,0 +1,25 @@
+<header class="admin-head"><h1>Tableau de bord</h1></header>
+<% if (!mailReady) { %><p class="notice">Mode démo des notifications : aucun e-mail n'est envoyé tant que SMTP_HOST et un destinataire ne sont pas configurés. Les demandes sont enregistrées ici.</p><% } %>
+<% if (!phaseOpen) { %><p class="notice">Le site public est en phase de développement. Ne le passez pas en « ouvert » tant que l'accueil n'est pas réellement en service.</p><% } %>
+<div class="stat-grid">
+  <% if (counts) { %>
+    <% if (can('people.read')) { %><article class="stat"><h2>Candidatures nouvelles</h2><strong><%= counts.applicationsNew %></strong></article><% } %>
+    <% if (can('messages.read')) { %><article class="stat"><h2>Messages nouveaux</h2><strong><%= counts.messagesNew %></strong></article><% } %>
+    <article class="stat"><h2>Brouillons</h2><strong><%= counts.drafts %></strong></article>
+    <article class="stat"><h2>Besoins urgents publiés</h2><strong><%= counts.needsUrgent %></strong></article>
+  <% } %>
+</div>
+<% if (applications) { %>
+  <h2>Dernières candidatures</h2>
+  <% if (!applications.length) { %><p class="pending">Aucune candidature.</p><% } %>
+  <ul><% applications.forEach((item) => { %><li><a href="/admin/candidatures/<%= item.id %>"><%= item.first_name %> <%= item.last_name %></a> — <%= label(statuses, item.status) %></li><% }) %></ul>
+<% } %>
+<% if (messages) { %>
+  <h2>Derniers messages</h2>
+  <% if (!messages.length) { %><p class="pending">Aucun message.</p><% } %>
+  <ul><% messages.forEach((item) => { %><li><a href="/admin/messages/<%= item.id %>"><%= item.name %></a> — <%= item.category %></li><% }) %></ul>
+<% } %>
+<% if (notifications && notifications.length) { %>
+  <h2>Notifications</h2>
+  <ul><% notifications.forEach((item) => { %><li><%= item.kind %> — <%= item.status %> — <%= formatDateTime(item.created_at) %></li><% }) %></ul>
+<% } %>

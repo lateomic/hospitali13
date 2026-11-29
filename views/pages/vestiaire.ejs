@@ -1,0 +1,32 @@
+<%- include('../partials/page-hero', { crumbs, kicker: 'Vêtements', heading: 'Vestiaire solidaire', lede: 'Ce qui peut être proposé. Les stocks et les quantités ne sont pas inventés.' }) %>
+<section class="section">
+  <div class="wrap">
+    <%- include('../partials/flag') %>
+    <div class="sheet-wrap">
+      <ul class="cloth-list">
+        <% items.forEach((item) => { %>
+          <li><a class="cloth-row" href="/besoins/<%= item.slug %>"><span class="pico"><%- icon(item.icon || 'tshirt') %></span><%= item.title %></a></li>
+        <% }) %>
+      </ul>
+    </div>
+    <div class="card-grid stack-top">
+      <% items.forEach((item) => { %>
+        <article class="need-card">
+          <h3><%= item.title %></h3>
+          <p>Acceptation : <%= label(acceptance, item.acceptance || '') || 'À préciser' %></p>
+          <p>Stock : <%= label(stocks, item.stock_status || 'non_renseigne') %></p>
+          <p>Priorité : <%= item.priority ? label(priorities, item.priority) : 'Non définie' %></p>
+          <p>Quantité : <%= item.quantity || 'Non précisée' %></p>
+          <p>Statut : <%= label(statuses, item.status) %></p>
+          <% if (item.unsuitable) { %><p><%= item.unsuitable %></p><% } %>
+        </article>
+      <% }) %>
+    </div>
+    <h2>Dépôt</h2>
+    <div class="prose"><%- rich(settings.vestiaire_deposit) %></div>
+    <h2>Dons adaptés, neufs, non adaptés</h2>
+    <div class="prose"><%- rich(settings.vestiaire_refused) %></div>
+    <p>Les sous-vêtements annoncés sont neufs. Pour le reste, la règle d'acceptation est indiquée sur chaque fiche lorsqu'elle a été précisée.</p>
+    <p><a class="btn btn-primary" href="/contact?categorie=don-materiel&sujet=Don%20vestimentaire">Faire un don</a></p>
+  </div>
+</section>

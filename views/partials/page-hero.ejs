@@ -1,0 +1,18 @@
+<header class="page-hero">
+  <div class="wrap">
+    <% if (typeof crumbs !== 'undefined' && crumbs) { %>
+      <nav class="crumbs" aria-label="Fil d'Ariane">
+        <ol>
+          <% crumbs.forEach((crumb, index) => { %>
+            <li>
+              <% if (crumb.href && index < crumbs.length - 1) { %><a href="<%= crumb.href %>"><%= crumb.label %></a><% } else { %><span aria-current="page"><%= crumb.label %></span><% } %>
+            </li>
+          <% }) %>
+        </ol>
+      </nav>
+    <% } %>
+    <% if (typeof kicker !== 'undefined' && kicker) { %><p class="kicker"><%= kicker %></p><% } %>
+    <h1><%= heading %></h1>
+    <% if (typeof lede !== 'undefined' && lede) { %><p class="lede"><%= lede %></p><% } %>
+  </div>
+</header>

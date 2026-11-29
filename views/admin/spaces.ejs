@@ -1,0 +1,13 @@
+<header class="admin-head"><h1>Espaces</h1></header>
+<table class="data-table">
+  <thead><tr><th>Espace</th><th>Fonction</th><th>Publication</th></tr></thead>
+  <tbody>
+    <% rows.forEach((space) => { %>
+      <tr>
+        <td data-label="Espace"><a href="/admin/espaces/<%= space.id %>"><%= space.position %>. <%= space.name %></a></td>
+        <td data-label="Fonction"><%= space.short_function %></td>
+        <td data-label="Publication"><%= space.published ? 'Publié' : 'Masqué' %></td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>

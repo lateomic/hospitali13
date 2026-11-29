@@ -1,0 +1,44 @@
+<header class="site-header">
+  <div class="wrap header-bar">
+    <a class="brand" href="/" aria-label="HOSPITALI'13, accueil">
+      <%- include('./logo-slot', { src: settings.logo_hospitali, name: "HOSPITALI'13", variant: 'hospitali', alt: "HOSPITALI'13", compact: true }) %>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation">
+      <span class="sr-only">Ouvrir le menu</span>
+      <span></span><span></span><span></span>
+    </button>
+    <button class="nav-overlay" type="button" hidden>Fermer le menu</button>
+    <nav id="navigation" class="site-nav" aria-label="Navigation principale">
+      <% const projectOn = ['/projet','/espaces','/journee','/equipes','/restauration','/vestiaire','/ateliers'].some((href) => isCurrent(href)); %>
+      <% const engageOn = ['/rejoindre','/soutenir','/besoins','/partenaires'].some((href) => isCurrent(href)); %>
+      <ul class="nav-root">
+        <li><a href="/" class="<%= isCurrent('/') ? 'is-active' : '' %>"<% if (isCurrent('/')) { %> aria-current="page"<% } %>>Accueil</a></li>
+        <li class="has-sub<%= projectOn ? ' open' : '' %>">
+          <button type="button" aria-expanded="<%= projectOn ? 'true' : 'false' %>" aria-controls="sous-projet">Le projet</button>
+          <ul id="sous-projet">
+            <li><a href="/projet" class="<%= isCurrent('/projet') ? 'is-active' : '' %>">Présentation</a></li>
+            <li><a href="/espaces" class="<%= isCurrent('/espaces') ? 'is-active' : '' %>">Les espaces</a></li>
+            <li><a href="/journee" class="<%= isCurrent('/journee') ? 'is-active' : '' %>">Une journée type</a></li>
+            <li><a href="/equipes" class="<%= isCurrent('/equipes') ? 'is-active' : '' %>">Les équipes</a></li>
+            <li><a href="/restauration" class="<%= isCurrent('/restauration') ? 'is-active' : '' %>">Restauration</a></li>
+            <li><a href="/vestiaire" class="<%= isCurrent('/vestiaire') ? 'is-active' : '' %>">Vestiaire solidaire</a></li>
+            <li><a href="/ateliers" class="<%= isCurrent('/ateliers') ? 'is-active' : '' %>">Ateliers et accompagnement</a></li>
+          </ul>
+        </li>
+        <li class="has-sub<%= engageOn ? ' open' : '' %>">
+          <button type="button" aria-expanded="<%= engageOn ? 'true' : 'false' %>" aria-controls="sous-engager">S'engager</button>
+          <ul id="sous-engager">
+            <li><a href="/rejoindre">Nous rejoindre</a></li>
+            <li><a href="/soutenir">Soutenir le projet</a></li>
+            <li><a href="/besoins">Nos besoins</a></li>
+            <li><a href="/partenaires">Associations et partenaires</a></li>
+          </ul>
+        </li>
+        <li><a href="/actualites" class="<%= isCurrent('/actualites') ? 'is-active' : '' %>">Actualités</a></li>
+        <li><a href="/transparence" class="<%= isCurrent('/transparence') ? 'is-active' : '' %>">Transparence</a></li>
+        <li><a href="/contact" class="<%= isCurrent('/contact') ? 'is-active' : '' %>">Contact</a></li>
+        <li class="nav-cta"><a class="btn btn-primary" href="/rejoindre">Nous rejoindre</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>

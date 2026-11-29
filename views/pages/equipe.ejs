@@ -1,0 +1,23 @@
+<%- include('../partials/page-hero', { crumbs, kicker: 'Équipe ' + String(team.position).padStart(2, '0'), heading: team.name, lede: team.role_summary }) %>
+<section class="section">
+  <div class="wrap prose">
+    <%- include('../partials/flag') %>
+    <h2>Rôle</h2>
+    <p><%= team.role_summary %></p>
+    <h2>Missions</h2>
+    <%- rich(team.missions) || '<p class="pending">À préciser.</p>' %>
+    <h2>Besoins humains</h2>
+    <%- rich(team.human_needs) || '<p class="pending">Non défini.</p>' %>
+    <h2>Compétences recherchées</h2>
+    <%- rich(team.skills) || '<p class="pending">À préciser.</p>' %>
+    <h2>Matériel</h2>
+    <%- rich(team.materials) || '<p class="pending">À préciser.</p>' %>
+    <h2>Responsable</h2>
+    <% if (team.manager_name) { %><p><%= team.manager_name %></p><% } else { %><p class="pending">Responsable non désigné.</p><% } %>
+    <p><a class="btn btn-primary" href="/rejoindre?equipe=<%= team.slug %>">Rejoindre cette équipe</a></p>
+    <div class="pager">
+      <% if (previous) { %><a href="/equipes/<%= previous.slug %>">Équipe précédente : <%= previous.name %></a><% } else { %><span></span><% } %>
+      <% if (next) { %><a href="/equipes/<%= next.slug %>">Équipe suivante : <%= next.name %></a><% } %>
+    </div>
+  </div>
+</section>

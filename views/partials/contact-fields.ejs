@@ -1,0 +1,52 @@
+<% const data = form || {}; const errs = errors || []; %>
+<% if (errs.length) { %>
+  <div class="form-alert" role="alert">
+    <p>Le formulaire contient des erreurs.</p>
+    <ul><% errs.forEach((error) => { %><li><a href="#f-<%= error.field %>"><%= error.message %></a></li><% }) %></ul>
+  </div>
+<% } %>
+<div class="hp" aria-hidden="true">
+  <label for="company">Société</label>
+  <input id="company" name="company" tabindex="-1" autocomplete="off">
+</div>
+<div class="field">
+  <label for="f-name">Nom</label>
+  <input id="f-name" name="name" autocomplete="name" required maxlength="120" value="<%= data.name || '' %>" <% if (fieldError(errs, 'name')) { %>aria-invalid="true"<% } %>>
+</div>
+<div class="field">
+  <label for="f-email">E-mail</label>
+  <input id="f-email" name="email" type="email" autocomplete="email" required maxlength="160" value="<%= data.email || '' %>" <% if (fieldError(errs, 'email')) { %>aria-invalid="true"<% } %>>
+</div>
+<% if (!compact) { %>
+  <div class="field">
+    <label for="f-phone">Téléphone <span class="pending">(facultatif)</span></label>
+    <input id="f-phone" name="phone" type="tel" autocomplete="tel" maxlength="30" value="<%= data.phone || '' %>">
+  </div>
+  <div class="field">
+    <label for="f-organization">Organisation <span class="pending">(facultatif)</span></label>
+    <input id="f-organization" name="organization" maxlength="160" value="<%= data.organization || '' %>">
+  </div>
+<% } %>
+<div class="field">
+  <label for="f-category">Catégorie</label>
+  <select id="f-category" name="category" required>
+    <option value="">Choisir</option>
+    <% contactCategories.forEach(([code, text]) => { %>
+      <option value="<%= code %>" <%= data.category === code ? 'selected' : '' %>><%= text %></option>
+    <% }) %>
+  </select>
+</div>
+<% if (!compact) { %>
+  <div class="field">
+    <label for="f-subject">Objet <span class="pending">(facultatif)</span></label>
+    <input id="f-subject" name="subject" maxlength="160" value="<%= data.subject || '' %>">
+  </div>
+<% } %>
+<div class="field">
+  <label for="f-message">Message</label>
+  <textarea id="f-message" name="message" required minlength="10" maxlength="4000"><%= data.message || '' %></textarea>
+</div>
+<div class="check">
+  <input id="f-consent" name="consent" type="checkbox" value="1" required <%= data.consent ? 'checked' : '' %>>
+  <label for="f-consent">J'accepte que HOSPITALI'13, porté par ESPOIR JEUNE13 et TEAM N'JOY, conserve ces informations pour étudier ma demande, conformément à la <a href="/confidentialite">politique de confidentialité</a>. Je peux en demander la suppression.</label>
+</div>

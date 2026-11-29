@@ -1,0 +1,19 @@
+<%- include('../partials/page-hero', { crumbs, kicker: activity.status === 'programmed' ? 'Programmé' : 'Envisagé', heading: activity.title, lede: label(categories, activity.category) }) %>
+<section class="section">
+  <div class="wrap prose">
+    <%- include('../partials/flag') %>
+    <p><span class="badge <%= activity.status === 'programmed' ? '' : 'badge-wait' %>"><%= activity.status === 'programmed' ? 'Programmé' : 'Envisagé' %></span></p>
+    <h2>Description</h2>
+    <%- rich(activity.description) %>
+    <h2>Objectif</h2>
+    <%- rich(activity.objective) %>
+    <h2>Date et horaire</h2>
+    <p><%= activity.schedule_label || 'Non programmée' %></p>
+    <h2>Équipe organisatrice</h2>
+    <% if (activity.team_slug) { %><p><a href="/equipes/<%= activity.team_slug %>"><%= activity.team_name %></a></p><% } else { %><p class="pending">Non désignée.</p><% } %>
+    <h2>Matériel</h2>
+    <%- rich(activity.materials) || '<p class="pending">À définir.</p>' %>
+    <h2>Public concerné</h2>
+    <p><%= activity.participants_note %></p>
+  </div>
+</section>

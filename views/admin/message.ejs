@@ -1,0 +1,26 @@
+<header class="admin-head"><h1><%= message.name %></h1><p>Référence C-<%= message.id %></p></header>
+<dl class="panel">
+  <dt>E-mail</dt><dd><%= message.email %></dd>
+  <dt>Téléphone</dt><dd><%= message.phone || 'Non précisé' %></dd>
+  <dt>Organisation</dt><dd><%= message.organization || 'Non précisée' %></dd>
+  <dt>Catégorie</dt><dd><%= message.category %></dd>
+  <dt>Objet</dt><dd><%= message.subject || 'Non précisé' %></dd>
+  <dt>Message</dt><dd><%= message.message %></dd>
+  <dt>Reçu le</dt><dd><%= formatDateTime(message.created_at) %></dd>
+</dl>
+<% if (canWrite) { %>
+  <form class="inline stack-top" method="post" action="/admin/messages/<%= message.id %>">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <label for="status">Statut</label>
+    <select id="status" name="status">
+      <option value="nouvelle" <%= message.status === 'nouvelle' ? 'selected' : '' %>>Nouvelle</option>
+      <option value="en_cours" <%= message.status === 'en_cours' ? 'selected' : '' %>>En cours</option>
+      <option value="traitee" <%= message.status === 'traitee' ? 'selected' : '' %>>Traitée</option>
+    </select>
+    <button class="btn btn-primary" type="submit">Enregistrer</button>
+  </form>
+  <form method="post" action="/admin/messages/<%= message.id %>/supprimer" data-confirm="Supprimer ce message ?">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <button class="btn btn-line" type="submit">Supprimer</button>
+  </form>
+<% } %>

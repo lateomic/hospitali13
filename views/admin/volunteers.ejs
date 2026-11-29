@@ -1,0 +1,20 @@
+<header class="admin-head">
+  <h1>Bénévoles</h1>
+  <div class="inline">
+    <% if (can('people.write')) { %><a class="btn btn-primary" href="/admin/benevoles/nouveau">Ajouter</a><% } %>
+    <% if (canExport) { %><a class="btn btn-line" href="/admin/benevoles/export.csv">Exporter le CSV</a><% } %>
+  </div>
+</header>
+<table class="data-table">
+  <thead><tr><th>Personne</th><th>Équipe</th><th>Statut</th></tr></thead>
+  <tbody>
+    <% rows.forEach((item) => { %>
+      <tr>
+        <td data-label="Personne"><a href="/admin/benevoles/<%= item.id %>"><%= item.first_name %> <%= item.last_name %></a></td>
+        <td data-label="Équipe"><%= item.team_name || 'Non assignée' %></td>
+        <td data-label="Statut"><%= label(statuses, item.status) %></td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>
+<% if (!rows.length) { %><p class="pending">Aucune fiche.</p><% } %>

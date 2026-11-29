@@ -1,0 +1,24 @@
+<div class="two">
+  <% associations.forEach((association) => { %>
+    <article class="assoc-card" id="<%= association.slug %>">
+      <%- include('./logo-slot', { src: association.logo_path, name: association.name, variant: 'association', alt: association.name }) %>
+      <h3><%= association.name %></h3>
+      <% if (association.presentation) { %><div class="prose"><%- rich(association.presentation) %></div><% } else { %><p class="pending">Présentation à venir. Elle sera rédigée par l'association.</p><% } %>
+      <h4>Missions</h4>
+      <% if (association.missions) { %><div class="prose"><%- rich(association.missions) %></div><% } else { %><p class="pending">Missions à préciser par l'association.</p><% } %>
+      <h4>Liens</h4>
+      <ul>
+        <% if (association.websiteSafe) { %><li><a href="<%= association.websiteSafe %>" rel="noopener noreferrer">Site web</a></li><% } else { %><li class="pending">Lien web à venir</li><% } %>
+        <% if (association.links && association.links.facebook) { %><li><a href="<%= association.links.facebook %>" rel="noopener noreferrer">Facebook</a></li><% } %>
+        <% if (association.links && association.links.instagram) { %><li><a href="<%= association.links.instagram %>" rel="noopener noreferrer">Instagram</a></li><% } %>
+        <% if (association.links && association.links.autre) { %><li><a href="<%= association.links.autre %>" rel="noopener noreferrer">Autre réseau</a></li><% } %>
+        <% if (!association.links || (!association.links.facebook && !association.links.instagram && !association.links.autre)) { %><li class="pending">Réseaux à venir</li><% } %>
+      </ul>
+      <% if (association.photo_path) { %>
+        <img src="/medias/<%= association.photo_path %>" alt="<%= association.photo_alt || association.name %>">
+      <% } else { %>
+        <p class="pending">Photo à venir.</p>
+      <% } %>
+    </article>
+  <% }) %>
+</div>

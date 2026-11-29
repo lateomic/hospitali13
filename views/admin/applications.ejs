@@ -1,0 +1,15 @@
+<header class="admin-head"><h1>Candidatures</h1></header>
+<table class="data-table">
+  <thead><tr><th>Personne</th><th>E-mail</th><th>Statut</th><th>Date</th></tr></thead>
+  <tbody>
+    <% rows.forEach((item) => { %>
+      <tr>
+        <td data-label="Personne"><a href="/admin/candidatures/<%= item.id %>"><%= item.first_name %> <%= item.last_name %></a></td>
+        <td data-label="E-mail"><%= item.email %></td>
+        <td data-label="Statut"><%= label(statuses, item.status) %></td>
+        <td data-label="Date"><%= formatDateTime(item.created_at) %></td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>
+<% if (!rows.length) { %><p class="pending">Aucune candidature visible pour ce compte.</p><% } %>

@@ -1,0 +1,11 @@
+<div class="logo-slot <%= src ? 'is-filled' : 'is-empty' %> <%= typeof compact !== 'undefined' && compact ? 'logo-slot-sm' : '' %>">
+  <% if (!src) { %><p class="logo-slot-tag">Logo provisoire — à remplacer</p><% } %>
+  <% if (src) { %>
+    <img src="/medias/<%= src %>" alt="<%= alt || name %>">
+  <% } else if (variant === 'hospitali') { %>
+    <p class="wordmark" aria-hidden="true"><span class="wordmark-script">Hospitali</span><span class="wordmark-num">13</span></p>
+    <p class="visually-hidden"><%= alt || name %></p>
+  <% } else { %>
+    <p class="logo-fallback"><%= name %></p>
+  <% } %>
+</div>

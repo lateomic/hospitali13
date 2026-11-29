@@ -1,0 +1,14 @@
+<header class="admin-head"><h1>Utilisateurs</h1><% if (can('users.write')) { %><a class="btn btn-primary" href="/admin/utilisateurs/nouveau">Nouveau compte</a><% } %></header>
+<table class="data-table">
+  <thead><tr><th>Nom</th><th>E-mail</th><th>Rôle</th><th>Actif</th></tr></thead>
+  <tbody>
+    <% rows.forEach((item) => { %>
+      <tr>
+        <td data-label="Nom"><a href="/admin/utilisateurs/<%= item.id %>"><%= item.display_name %></a></td>
+        <td data-label="E-mail"><%= item.email %></td>
+        <td data-label="Rôle"><%= label(roles, item.role) %></td>
+        <td data-label="Actif"><%= item.active ? 'Oui' : 'Non' %></td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>

@@ -1,0 +1,13 @@
+<header class="admin-head"><h1>Journal</h1></header>
+<table class="data-table">
+  <thead><tr><th>Date</th><th>Qui</th><th>Action</th></tr></thead>
+  <tbody>
+    <% rows.forEach((item) => { %>
+      <tr>
+        <td data-label="Date"><%= formatDateTime(item.created_at) %></td>
+        <td data-label="Qui"><%= item.display_name || 'Système' %></td>
+        <td data-label="Action"><%= item.action %> <%= item.entity %> <%= item.entity_id || '' %></td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>

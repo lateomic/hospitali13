@@ -1,0 +1,43 @@
+<% const item = need || {}; %>
+<header class="admin-head"><h1><%= item.id ? item.title : 'Nouveau besoin' %></h1></header>
+<% if (errors.length) { %><div class="form-alert" role="alert"><ul><% errors.forEach((error) => { %><li><%= error.message %></li><% }) %></ul></div><% } %>
+<form class="form-grid panel" method="post" action="<%= item.id ? '/admin/besoins/' + item.id : '/admin/besoins' %>">
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+  <div class="field"><label for="board">Liste</label>
+    <select id="board" name="board" <%= canEdit ? '' : 'disabled' %>><% boards.forEach(([code, text]) => { %><option value="<%= code %>" <%= item.board === code ? 'selected' : '' %>><%= text %></option><% }) %></select>
+  </div>
+  <div class="field"><label for="category">Catégorie</label>
+    <select id="category" name="category" <%= canEdit ? '' : 'disabled' %>>
+      <optgroup label="Dispositif"><% categories.forEach(([code, text]) => { %><option value="<%= code %>" <%= item.category === code ? 'selected' : '' %>><%= text %></option><% }) %></optgroup>
+      <optgroup label="Restauration"><% foodCategories.forEach(([code, text]) => { %><option value="<%= code %>" <%= item.category === code ? 'selected' : '' %>><%= text %></option><% }) %></optgroup>
+    </select>
+  </div>
+  <div class="field"><label for="title">Intitulé</label><input id="title" name="title" required value="<%= item.title || '' %>" <%= canEdit ? '' : 'disabled' %>></div>
+  <div class="field"><label for="slug">Identifiant</label><input id="slug" name="slug" value="<%= item.slug || '' %>" <%= canEdit ? '' : 'disabled' %>></div>
+  <div class="field"><label for="description">Description</label><textarea id="description" name="description" <%= canEdit ? '' : 'disabled' %>><%= item.description || '' %></textarea></div>
+  <div class="field"><label for="quantity">Quantité (laisser vide si non confirmée)</label><input id="quantity" name="quantity" value="<%= item.quantity || '' %>" <%= canEdit ? '' : 'disabled' %>></div>
+  <div class="field"><label for="priority">Priorité</label>
+    <select id="priority" name="priority" <%= canEdit ? '' : 'disabled' %>><% priorities.forEach(([code, text]) => { %><option value="<%= code %>" <%= (item.priority || '') === code ? 'selected' : '' %>><%= text %></option><% }) %></select>
+  </div>
+  <div class="field"><label for="status">Statut</label>
+    <select id="status" name="status" <%= canEdit ? '' : 'disabled' %>><% statuses.forEach(([code, text]) => { %><option value="<%= code %>" <%= item.status === code ? 'selected' : '' %>><%= text %></option><% }) %></select>
+  </div>
+  <div class="field"><label for="contribution">Modalités de contribution</label><textarea id="contribution" name="contribution" <%= canEdit ? '' : 'disabled' %>><%= item.contribution || '' %></textarea></div>
+  <div class="field"><label for="acceptance">Acceptation (vestiaire)</label>
+    <select id="acceptance" name="acceptance" <%= canEdit ? '' : 'disabled' %>><% acceptance.forEach(([code, text]) => { %><option value="<%= code %>" <%= (item.acceptance || '') === code ? 'selected' : '' %>><%= text %></option><% }) %></select>
+  </div>
+  <div class="field"><label for="stock_status">Stock</label>
+    <select id="stock_status" name="stock_status" <%= canEdit ? '' : 'disabled' %>><% stocks.forEach(([code, text]) => { %><option value="<%= code %>" <%= (item.stock_status || 'non_renseigne') === code ? 'selected' : '' %>><%= text %></option><% }) %></select>
+  </div>
+  <div class="field"><label for="unsuitable">Dons non adaptés</label><textarea id="unsuitable" name="unsuitable" <%= canEdit ? '' : 'disabled' %>><%= item.unsuitable || '' %></textarea></div>
+  <div class="field"><label for="icon">Icône</label><input id="icon" name="icon" value="<%= item.icon || 'dot' %>" <%= canEdit ? '' : 'disabled' %>></div>
+  <div class="field"><label for="sort_order">Ordre</label><input id="sort_order" name="sort_order" type="number" value="<%= item.sort_order || 0 %>" <%= canEdit ? '' : 'disabled' %>></div>
+  <label class="check"><input type="hidden" name="published" value="0"><input type="checkbox" name="published" value="1" <%= item.published ? 'checked' : '' %> <%= canEdit ? '' : 'disabled' %>> Publié</label>
+  <% if (canEdit) { %><button class="btn btn-primary" type="submit">Enregistrer</button><% } %>
+</form>
+<% if (item.id && canEdit) { %>
+  <form method="post" action="/admin/besoins/<%= item.id %>/supprimer" data-confirm="Supprimer ce besoin ?">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <button class="btn btn-line" type="submit">Supprimer</button>
+  </form>
+<% } %>

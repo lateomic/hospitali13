@@ -1,0 +1,20 @@
+<% const item = account || {}; const editable = typeof canEdit === 'undefined' ? true : canEdit; %>
+<header class="admin-head"><h1><%= item.id ? item.display_name : 'Nouveau compte' %></h1></header>
+<% if (errors.length) { %><div class="form-alert" role="alert"><ul><% errors.forEach((error) => { %><li><%= error.message %></li><% }) %></ul></div><% } %>
+<form class="form-grid panel" method="post" action="<%= item.id ? '/admin/utilisateurs/' + item.id : '/admin/utilisateurs' %>">
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+  <div class="field"><label for="display_name">Nom affiché</label><input id="display_name" name="display_name" required value="<%= item.display_name || '' %>" <%= editable ? '' : 'disabled' %>></div>
+  <div class="field"><label for="email">E-mail</label><input id="email" name="email" type="email" required value="<%= item.email || '' %>" <%= editable ? '' : 'disabled' %>></div>
+  <div class="field"><label for="role">Rôle</label>
+    <select id="role" name="role" <%= editable ? '' : 'disabled' %>><% roles.forEach(([code, text]) => { %><option value="<%= code %>" <%= item.role === code ? 'selected' : '' %>><%= text %></option><% }) %></select>
+  </div>
+  <div class="field"><label for="team_id">Équipe (responsable d'équipe)</label>
+    <select id="team_id" name="team_id" <%= editable ? '' : 'disabled' %>>
+      <option value="">Aucune</option>
+      <% teams.forEach((team) => { %><option value="<%= team.id %>" <%= String(item.team_id || '') === String(team.id) ? 'selected' : '' %>><%= team.name %></option><% }) %>
+    </select>
+  </div>
+  <div class="field"><label for="password">Mot de passe <%= item.id ? '(laisser vide pour ne pas changer)' : '(12 caractères minimum)' %></label><input id="password" name="password" type="password" autocomplete="new-password" <%= editable ? '' : 'disabled' %>></div>
+  <label class="check"><input type="hidden" name="active" value="0"><input type="checkbox" name="active" value="1" <%= item.active !== 0 && item.active !== false ? 'checked' : '' %> <%= editable ? '' : 'disabled' %>> Compte actif</label>
+  <% if (editable) { %><button class="btn btn-primary" type="submit">Enregistrer</button><% } %>
+</form>

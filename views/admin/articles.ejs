@@ -1,0 +1,14 @@
+<header class="admin-head"><h1>Actualités</h1><% if (canEdit) { %><a class="btn btn-primary" href="/admin/actualites/nouvelle">Nouvel article</a><% } %></header>
+<table class="data-table">
+  <thead><tr><th>Titre</th><th>Catégorie</th><th>Statut</th></tr></thead>
+  <tbody>
+    <% rows.forEach((item) => { %>
+      <tr>
+        <td data-label="Titre"><a href="/admin/actualites/<%= item.id %>"><%= item.title %></a></td>
+        <td data-label="Catégorie"><%= label(categories, item.category) %></td>
+        <td data-label="Statut"><%= item.status === 'published' ? 'Publié' : 'Brouillon' %></td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>
+<% if (!rows.length) { %><p class="pending">Aucun article.</p><% } %>

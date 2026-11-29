@@ -1,0 +1,6 @@
+<% if (settings.banner_enabled === '1' && settings.banner_text) { const bannerHref = sanitizeUrl(settings.banner_link); %>
+  <div class="announce" role="region" aria-label="Annonce" data-id="<%= settings.banner_text %>">
+    <p><%= settings.banner_text %><% if (bannerHref) { %> <a href="<%= bannerHref %>">En savoir plus</a><% } %></p>
+    <button type="button" data-dismiss>Fermer</button>
+  </div>
+<% } %>

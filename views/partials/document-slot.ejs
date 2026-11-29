@@ -1,0 +1,5 @@
+<% if (doc && doc.file_path) { %>
+  <p><a class="btn btn-navy" href="/medias/<%= doc.file_path %>" download="<%= doc.original_name || 'document' %>"><%= labelText || 'Télécharger' %></a></p>
+<% } else { %>
+  <p class="pending"><%= emptyText || 'Disponible prochainement.' %></p>
+<% } %>

@@ -1,0 +1,35 @@
+<%- include('../partials/page-hero', { crumbs, kicker: 'Données', heading: 'Politique de confidentialité', lede: 'Ce que le site collecte, pourquoi, pendant combien de temps, et comment demander une suppression.' }) %>
+<section class="section">
+  <div class="wrap prose">
+    <p>Cette politique décrit le site d'HOSPITALI'13, projet porté conjointement par ESPOIR JEUNE13 et TEAM N'JOY. Elle devra être relue avec le conseil des associations avant la mise en production publique. Les durées indiquées sont celles proposées par l'outil.</p>
+    <h2>Responsables</h2>
+    <p>Les deux associations sont co-responsables du projet. Le nom du délégué ou du contact chargé des demandes n'est pas encore publié.<% if (settings.privacy_email || settings.contact_email) { %> Écrire à <%= settings.privacy_email || settings.contact_email %>.<% } else { %> L'adresse de contact est à venir : utilisez le <a href="/contact?categorie=autres&sujet=Exercice%20de%20droits">formulaire</a>, objet « exercice de droits ».<% } %></p>
+    <h2>Données collectées</h2>
+    <p>Le site public ne crée pas de compte pour les visiteurs. Deux formulaires enregistrent des données :</p>
+    <ul>
+      <li>Candidature bénévole : nom, prénom, e-mail, téléphone facultatif, compétences, disponibilités, équipes souhaitées, expérience, message, consentement.</li>
+      <li>Contact : nom, e-mail, téléphone et organisation facultatifs, catégorie, objet, message, consentement.</li>
+    </ul>
+    <p>Aucune donnée de santé, aucune liste de personnes accueillies et aucune photo identifiable de bénéficiaire ne sont demandées ni publiées. Les comptes administrateurs (nom, e-mail, rôle) sont créés par les responsables du site.</p>
+    <h2>Finalités</h2>
+    <p>Répondre à une demande, étudier une candidature, organiser les équipes, et sécuriser l'accès à l'administration. Base : le consentement pour les formulaires, et l'intérêt légitime de sécurité pour les journaux techniques de connexion (compteur de tentatives, sans adresse IP stockée dans l'application).</p>
+    <h2>Destinataires</h2>
+    <p>Les associations porteuses et les personnes habilitées dans l'administration : administrateurs pour l'ensemble des demandes, responsables d'équipe pour les candidatures qui concernent leur équipe. Les données ne sont pas vendues. Elles ne sont pas affichées sur le site public.</p>
+    <h2>Durées proposées</h2>
+    <ul>
+      <li>Messages de contact : 12 mois, puis suppression.</li>
+      <li>Candidatures non retenues : 12 mois après le dernier échange, puis suppression.</li>
+      <li>Fiches bénévoles : durée de l'engagement, puis 12 mois.</li>
+      <li>Comptes administrateurs : tant que le compte est actif, puis suppression ou anonymisation.</li>
+      <li>Documents comptables, s'ils sont déposés plus tard : durée légale applicable, à confirmer.</li>
+    </ul>
+    <h2>Vos droits</h2>
+    <p>Accès, rectification, effacement, limitation, opposition et, lorsque le traitement repose sur le consentement, retrait de ce consentement. La suppression d'une candidature, d'un message ou d'une fiche se fait dans l'administration, ou sur demande écrite. Une réclamation peut être adressée à la CNIL.</p>
+    <h2>Sécurité</h2>
+    <p>Accès administration limité par rôle, mots de passe hachés, session limitée, jeton anti-falsification sur les formulaires, limitation des tentatives de connexion, contrôle du type des fichiers déposés. Les fichiers ne sont pas analysés par un antivirus intégré : cette vérification reste à organiser sur le serveur d'hébergement. Les sauvegardes de la base doivent rester hors du web public.</p>
+    <h2>Cookies</h2>
+    <p>Un cookie technique de session est déposé uniquement pour l'administration et pour la protection des formulaires. Il n'y a pas de cookie publicitaire ni de mesure d'audience tierce.</p>
+    <h2>Hébergement</h2>
+    <p>L'hébergement prévu est situé dans l'Union européenne. Le nom de l'hébergeur sera indiqué dans les mentions légales lorsqu'il sera choisi.</p>
+  </div>
+</section>

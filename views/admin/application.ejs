@@ -1,0 +1,35 @@
+<header class="admin-head"><h1><%= application.first_name %> <%= application.last_name %></h1><p>Référence B-<%= application.id %></p></header>
+<dl class="panel">
+  <dt>E-mail</dt><dd><%= application.email %></dd>
+  <dt>Téléphone</dt><dd><%= application.phone || 'Non précisé' %></dd>
+  <dt>Compétences</dt><dd><%= application.skills || 'Non précisées' %></dd>
+  <dt>Disponibilités</dt><dd><%= application.availability || 'Non précisées' %></dd>
+  <dt>Équipes</dt><dd><%= teamNames.length ? teamNames.join(', ') : 'Non précisées' %></dd>
+  <dt>Expérience</dt><dd><%= application.experience || 'Non précisée' %></dd>
+  <dt>Message</dt><dd><%= application.message || 'Aucun' %></dd>
+  <dt>Reçue le</dt><dd><%= formatDateTime(application.created_at) %></dd>
+</dl>
+<% if (canWrite) { %>
+  <form class="form-grid panel stack-top" method="post" action="/admin/candidatures/<%= application.id %>">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <div class="field"><label for="status">Statut</label>
+      <select id="status" name="status"><% statuses.forEach(([code, text]) => { %><option value="<%= code %>" <%= application.status === code ? 'selected' : '' %>><%= text %></option><% }) %></select>
+    </div>
+    <div class="field"><label for="notes">Notes internes</label><textarea id="notes" name="internal_notes"><%= application.internal_notes || '' %></textarea></div>
+    <button class="btn btn-primary" type="submit">Enregistrer</button>
+  </form>
+<% } %>
+<% if (!volunteer && canWrite) { %>
+  <form method="post" action="/admin/candidatures/<%= application.id %>/benevole">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <button class="btn btn-navy" type="submit">Créer la fiche bénévole</button>
+  </form>
+<% } else if (volunteer) { %>
+  <p><a href="/admin/benevoles/<%= volunteer.id %>">Ouvrir la fiche bénévole</a></p>
+<% } %>
+<% if (canDelete) { %>
+  <form method="post" action="/admin/candidatures/<%= application.id %>/supprimer" data-confirm="Supprimer définitivement cette candidature ?">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <button class="btn btn-line" type="submit">Supprimer la candidature</button>
+  </form>
+<% } %>

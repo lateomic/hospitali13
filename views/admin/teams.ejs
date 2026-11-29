@@ -1,0 +1,13 @@
+<header class="admin-head"><h1>Équipes</h1></header>
+<table class="data-table">
+  <thead><tr><th>Équipe</th><th>Rôle</th><th>Publication</th></tr></thead>
+  <tbody>
+    <% rows.forEach((team) => { %>
+      <tr>
+        <td data-label="Équipe"><a href="/admin/equipes/<%= team.id %>"><%= team.name %></a></td>
+        <td data-label="Rôle"><%= team.role_summary %></td>
+        <td data-label="Publication"><%= team.published ? 'Publiée' : 'Masquée' %></td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>

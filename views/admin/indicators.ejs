@@ -1,0 +1,12 @@
+<header class="admin-head"><h1>Indicateurs</h1></header>
+<p>Laissez un champ vide pour afficher « À venir ». Ne saisissez un chiffre que s'il est constaté.</p>
+<form class="form-grid panel" method="post" action="/admin/indicateurs">
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+  <% order.forEach(([key, text]) => { const row = rows.find((item) => item.key === key) || {}; %>
+    <div class="field">
+      <label for="i-<%= key %>"><%= text %></label>
+      <input id="i-<%= key %>" name="<%= key %>" maxlength="40" value="<%= row.value || '' %>" <%= canEdit ? '' : 'disabled' %>>
+    </div>
+  <% }) %>
+  <% if (canEdit) { %><button class="btn btn-primary" type="submit">Enregistrer</button><% } %>
+</form>

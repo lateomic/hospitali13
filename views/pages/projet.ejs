@@ -1,0 +1,45 @@
+<%- include('../partials/page-hero', { crumbs, kicker: 'Marseille', heading: "Le projet HOSPITALI'13", lede: "Un accueil digne, sécurisé et humain, porté conjointement par ESPOIR JEUNE13 et TEAM N'JOY. Le dispositif est en développement." }) %>
+<section class="section">
+  <div class="wrap">
+    <%- include('../partials/flag') %>
+    <ul class="toc">
+      <% [['pourquoi','Pourquoi'],['constat','Le constat'],['personnes','Personnes concernées'],['objectifs','Objectifs'],['valeurs','Valeurs'],['fonctionnement','Fonctionnement'],['porteurs','Associations porteuses'],['perspectives','Perspectives'],['impact','Impact recherché'],['dossier','Dossier']].forEach(([id, text]) => { %>
+        <li><a href="#<%= id %>"><%= text %></a></li>
+      <% }) %>
+    </ul>
+    <div class="prose">
+      <h2 id="pourquoi">Pourquoi HOSPITALI'13 ?</h2>
+      <p>HOSPITALI'13 est né de la volonté commune d'ESPOIR JEUNE13 et de TEAM N'JOY de proposer, à Marseille, un accueil structuré pour des personnes en situation de précarité. Le projet réunit des associations et des citoyens autour d'une même ambition : accueillir, protéger et accompagner.</p>
+      <h2 id="constat">Le constat</h2>
+      <p>À Marseille, des personnes sans domicile stable peinent à trouver, au même endroit, de quoi se laver, se reposer, manger, être écoutées et orientées. Les réponses existantes sont souvent séparées les unes des autres. Ce constat est qualitatif : aucun chiffre n'est affiché ici tant qu'une source vérifiée n'a pas été publiée par les associations.</p>
+      <h2 id="personnes">Les personnes concernées</h2>
+      <p>Le dispositif est pensé pour des personnes en situation de précarité, y compris des personnes sans domicile stable. Aucun public n'est recensé sur ce site. Aucune liste de personnes accueillies ne sera publiée.</p>
+      <p>L'accueil de personnes mineures n'est pas décrit dans le dispositif actuel. Toute évolution devra être travaillée avec les autorités compétentes.</p>
+      <h2 id="objectifs">Les objectifs</h2>
+      <p>Ce sont des objectifs recherchés. Ils ne sont pas présentés comme déjà atteints.</p>
+      <ul><% objectives.forEach((item) => { %><li><%= item %></li><% }) %></ul>
+      <h2 id="valeurs">Les valeurs</h2>
+    </div>
+    <div class="values">
+      <% values.forEach(([name, text]) => { %>
+        <article class="value"><h3><%= name %></h3><p><%= text %></p></article>
+      <% }) %>
+    </div>
+    <div class="prose">
+      <h2 id="fonctionnement">Le fonctionnement du dispositif</h2>
+      <p>Dix espaces sont prévus pour fonctionner ensemble : l'accueil oriente, l'hygiène permet de se laver, les espaces femmes et hommes prévoient un hébergement séparé, le vestiaire propose des vêtements, la restauration sert les repas, le repos protège le calme, la santé oriente vers les soins, la solidarité accompagne les démarches, le stockage tient les moyens du lieu.</p>
+      <p>Ce n'est pas une simple distribution de repas, ni une maraude. C'est un système d'accueil. <a href="/espaces">Voir les dix espaces</a> et <a href="/journee">la journée type</a>.</p>
+      <h2 id="porteurs">Les associations porteuses</h2>
+      <p>ESPOIR JEUNE13 et TEAM N'JOY portent le projet conjointement, avec le même poids. Leurs présentations sont complétées par elles-mêmes.</p>
+    </div>
+    <%- include('../partials/assoc-cards', { associations }) %>
+    <div class="prose">
+      <h2 id="perspectives">Les perspectives</h2>
+      <p>Aucune date d'ouverture n'est annoncée. Les prochaines étapes sont l'organisation entre les deux associations, les partenariats, le cadre juridique, l'équipement et la mobilisation bénévole. Une ouverture ne sera envisagée que lorsque les conditions de sécurité et de dignité seront réunies.</p>
+      <h2 id="impact">L'impact social recherché</h2>
+      <p>L'impact recherché est un accueil plus digne, l'accès à l'hygiène, à un repas, à des vêtements, à un repos, et une orientation vers des solutions plus durables. Moins d'isolement, plus de lien. Aucun résultat chiffré n'est publié tant qu'il n'a pas été constaté et saisi.</p>
+      <h2 id="dossier">Dossier de présentation</h2>
+      <%- include('../partials/document-slot', { doc: dossier, labelText: 'Télécharger le dossier', emptyText: 'Dossier de présentation officiel : disponible prochainement.' }) %>
+    </div>
+  </div>
+</section>

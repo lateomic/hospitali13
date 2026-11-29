@@ -1,0 +1,19 @@
+<%- include('../partials/page-hero', { crumbs, kicker: 'Informations', heading: 'Actualités', lede: 'Annonces, événements, appels et comptes rendus du projet.' }) %>
+<section class="section">
+  <div class="wrap">
+    <% if (!articles.length) { %>
+      <p class="empty">Les actualités seront publiées ici. Aucun article n'est en ligne pour le moment.</p>
+    <% } else { %>
+      <div class="card-grid">
+        <% articles.forEach((article) => { %>
+          <a class="news-card" href="/actualites/<%= article.slug %>">
+            <% if (article.cover_path) { %><img src="/medias/<%= article.cover_path %>" alt="<%= article.cover_alt || '' %>"> <% } %>
+            <p class="kicker"><%= label(categories, article.category) %> · <%= formatDate(article.published_at) %></p>
+            <h3><%= article.title %></h3>
+            <% if (article.excerpt) { %><p><%= article.excerpt %></p><% } %>
+          </a>
+        <% }) %>
+      </div>
+    <% } %>
+  </div>
+</section>

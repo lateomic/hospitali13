@@ -1,0 +1,44 @@
+<header class="admin-head"><h1><%= space.name %></h1></header>
+<% if (errors.length) { %><div class="form-alert" role="alert"><ul><% errors.forEach((error) => { %><li><%= error.message %></li><% }) %></ul></div><% } %>
+<form class="form-grid panel" method="post" action="/admin/espaces/<%= space.id %>">
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+  <div class="field"><label for="name">Nom</label><input id="name" name="name" value="<%= space.name %>" <%= canEdit ? '' : 'disabled' %>></div>
+  <div class="field"><label for="slug">Identifiant</label><input id="slug" name="slug" value="<%= space.slug %>" <%= canEdit ? '' : 'disabled' %>></div>
+  <div class="field"><label for="position">Ordre</label><input id="position" name="position" type="number" value="<%= space.position %>" <%= canEdit ? '' : 'disabled' %>></div>
+  <div class="field"><label for="icon">Icône</label><input id="icon" name="icon" value="<%= space.icon %>" <%= canEdit ? '' : 'disabled' %>></div>
+  <div class="field"><label for="short_function">Fonction</label><textarea id="short_function" name="short_function" <%= canEdit ? '' : 'disabled' %>><%= space.short_function %></textarea></div>
+  <div class="field"><label for="objectives">Objectifs</label><textarea id="objectives" name="objectives" <%= canEdit ? '' : 'disabled' %>><%= space.objectives %></textarea></div>
+  <div class="field"><label for="organization">Organisation</label><textarea id="organization" name="organization" <%= canEdit ? '' : 'disabled' %>><%= space.organization %></textarea></div>
+  <div class="field"><label for="materials">Matériel</label><textarea id="materials" name="materials" <%= canEdit ? '' : 'disabled' %>><%= space.materials %></textarea></div>
+  <div class="field"><label for="specific_needs">Besoins spécifiques</label><textarea id="specific_needs" name="specific_needs" <%= canEdit ? '' : 'disabled' %>><%= space.specific_needs %></textarea></div>
+  <div class="field"><label for="team_id">Équipe référente</label>
+    <select id="team_id" name="team_id" <%= canEdit ? '' : 'disabled' %>>
+      <option value="">Aucune</option>
+      <% teams.forEach((team) => { %><option value="<%= team.id %>" <%= String(space.team_id || '') === String(team.id) ? 'selected' : '' %>><%= team.name %></option><% }) %>
+    </select>
+  </div>
+  <label class="check"><input type="hidden" name="published" value="0"><input type="checkbox" name="published" value="1" <%= space.published ? 'checked' : '' %> <%= canEdit ? '' : 'disabled' %>> Publié</label>
+  <% if (canEdit) { %><button class="btn btn-primary" type="submit">Enregistrer</button><% } %>
+</form>
+<% if (canEdit) { %>
+  <form class="form-grid panel stack-top" method="post" action="/admin/espaces/<%= space.id %>/medias" enctype="multipart/form-data">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <div class="field"><label for="image">Ajouter une image</label><input id="image" name="image" type="file" accept="image/jpeg,image/png,image/webp,image/gif" required></div>
+    <div class="field"><label for="alt">Texte alternatif</label><input id="alt" name="alt" required maxlength="180"></div>
+    <p>Ne publiez pas de photo identifiable d'une personne accueillie sans autorisation écrite.</p>
+    <button class="btn btn-navy" type="submit">Ajouter à la galerie</button>
+  </form>
+<% } %>
+<ul>
+  <% gallery.forEach((image) => { %>
+    <li><%= image.alt %>
+      <% if (canEdit) { %>
+        <form method="post" action="/admin/medias/<%= image.id %>/supprimer" data-confirm="Retirer cette image ?">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+          <button type="submit">Retirer</button>
+        </form>
+      <% } %>
+    </li>
+  <% }) %>
+</ul>
+<p><a href="/espaces/<%= space.slug %>">Voir sur le site</a></p>

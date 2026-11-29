@@ -1,0 +1,50 @@
+<%- include('../partials/page-hero', { crumbs, kicker: 'Prévisionnel', heading: 'Une journée à HOSPITALI\'13', lede: 'Exemple de journée type. Ce n\'est pas un service en cours.' }) %>
+<section class="section">
+  <div class="wrap">
+    <%- include('../partials/flag') %>
+    <div class="day">
+      <input type="radio" name="filtre" id="f-all" checked>
+      <input type="radio" name="filtre" id="f-organisation">
+      <input type="radio" name="filtre" id="f-restauration">
+      <input type="radio" name="filtre" id="f-hygiene">
+      <input type="radio" name="filtre" id="f-accompagnement">
+      <input type="radio" name="filtre" id="f-activites">
+      <input type="radio" name="filtre" id="f-repos">
+      <div class="filter-bar" role="group" aria-label="Filtrer la journée">
+        <label for="f-all">Tout voir</label>
+        <% categories.forEach(([code, text]) => { %>
+          <label for="f-<%= code %>"><%= text %></label>
+        <% }) %>
+      </div>
+      <ol class="timeline">
+        <% slots.forEach((slot) => { %>
+          <li class="slot cat-<%= slot.category %>">
+            <p class="slot-time"><%= slot.time_label %></p>
+            <div>
+              <p class="slot-cat"><%= label(categories, slot.category) %></p>
+              <h3><%= slot.title %></h3>
+              <% if (slot.description) { %><p><%= slot.description %></p><% } %>
+            </div>
+          </li>
+        <% }) %>
+      </ol>
+    </div>
+    <blockquote class="quote"><%= dayNote %></blockquote>
+    <h2>Les repas</h2>
+    <p>Le tableau des repas est distinct de la journée type. Les horaires ci-dessous sont prévisionnels.</p>
+    <div class="sheet-wrap">
+      <table class="sheet">
+        <caption>Horaires prévisionnels des repas. Aucun repas n'est servi actuellement.</caption>
+        <thead><tr><th>Horaire</th><th>Repas</th></tr></thead>
+        <tbody>
+          <% meals.forEach((meal) => { %>
+            <tr>
+              <td data-label="Horaire"><%= meal.time_label %></td>
+              <td data-label="Repas"><span class="meal-label"><span class="pico"><%- icon(meal.icon) %></span><%= meal.name %></span></td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>

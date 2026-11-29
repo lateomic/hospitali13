@@ -1,0 +1,31 @@
+<%- include('../partials/page-hero', { crumbs, kicker: 'Écrire', heading: 'Contact', lede: 'Pour une information, un partenariat, un don ou une question institutionnelle.' }) %>
+<section class="section">
+  <div class="wrap two">
+    <form class="panel form-grid" method="post" action="/contact">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <%- include('../partials/contact-fields', { form, errors, contactCategories, compact: false }) %>
+      <button class="btn btn-primary" type="submit">Envoyer</button>
+    </form>
+    <aside class="panel">
+      <h2>Coordonnées</h2>
+      <p><% if (settings.contact_email) { %><a href="mailto:<%= settings.contact_email %>"><%= settings.contact_email %></a><% } else { %><span class="pending">E-mail : à venir</span><% } %></p>
+      <p><% if (settings.contact_phone) { %><%= settings.contact_phone %><% } else { %><span class="pending">Téléphone : à venir</span><% } %></p>
+      <p><% if (settings.contact_address) { %><%= settings.contact_address %><% } else { %><span class="pending">Adresse : à venir</span><% } %></p>
+      <h2>Réseaux</h2>
+      <ul>
+        <% [['social_facebook','Facebook'],['social_instagram','Instagram'],['social_linkedin','LinkedIn'],['social_youtube','YouTube']].forEach(([key, text]) => { const href = sanitizeUrl(settings[key]); if (href) { %>
+          <li><a href="<%= href %>" rel="noopener noreferrer"><%= text %></a></li>
+        <% } }); %>
+      </ul>
+      <% if (!sanitizeUrl(settings.social_facebook) && !sanitizeUrl(settings.social_instagram) && !sanitizeUrl(settings.social_linkedin) && !sanitizeUrl(settings.social_youtube)) { %>
+        <p class="pending">Liens des réseaux : à venir.</p>
+      <% } %>
+      <h2>Associations porteuses</h2>
+      <ul>
+        <% associations.forEach((association) => { %>
+          <li><a href="/partenaires#<%= association.slug %>"><%= association.name %></a></li>
+        <% }) %>
+      </ul>
+    </aside>
+  </div>
+</section>

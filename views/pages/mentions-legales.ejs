@@ -1,0 +1,24 @@
+<%- include('../partials/page-hero', { crumbs, kicker: 'Informations légales', heading: 'Mentions légales', lede: 'Les éléments non confirmés sont indiqués. Rien n\'est inventé.' }) %>
+<section class="section">
+  <div class="wrap prose">
+    <h2>Éditeur</h2>
+    <p>Site du projet HOSPITALI'13, porté conjointement par ESPOIR JEUNE13 et TEAM N'JOY.</p>
+    <p>Éditeur : <%= settings.legal_editor || 'à venir' %></p>
+    <p>Directeur ou directrice de la publication : <%= settings.legal_director || 'à venir' %></p>
+    <p>SIRET ou RNA : <%= settings.legal_siret || 'à venir' %></p>
+    <h2>Associations</h2>
+    <ul>
+      <% associations.forEach((association) => { %><li><a href="/partenaires#<%= association.slug %>"><%= association.name %></a></li><% }) %>
+    </ul>
+    <h2>Contact</h2>
+    <p>E-mail : <%= settings.contact_email || 'à venir' %></p>
+    <p>Téléphone : <%= settings.contact_phone || 'à venir' %></p>
+    <p>Adresse : <%= settings.contact_address || 'à venir' %></p>
+    <h2>Hébergeur</h2>
+    <p><%= settings.legal_host || 'À préciser lors de la mise en production. Hébergement prévu dans l\'Union européenne.' %></p>
+    <h2>Propriété</h2>
+    <p>Les textes du site présentent le projet. Les logos officiels seront ceux fournis par les associations. Les visuels provisoires sont signalés et remplaçables. Aucune photo de personne accueillie n'est publiée sans autorisation.</p>
+    <h2>Nature du projet</h2>
+    <p>HOSPITALI'13 n'est pas présenté comme un établissement de santé ni comme un hébergement agréé. Le projet est en développement tant que les responsables n'ont pas indiqué le contraire dans les réglages, et seulement si l'accueil est réellement ouvert.</p>
+  </div>
+</section>

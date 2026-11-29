@@ -1,0 +1,18 @@
+<%- include('../partials/page-hero', { crumbs, kicker: 'Contributions', heading: 'Nos besoins', lede: 'Besoins identifiés pour le dispositif. Les quantités et les priorités restent en attente tant qu\'elles ne sont pas confirmées.' }) %>
+<section class="section">
+  <div class="wrap">
+    <%- include('../partials/flag') %>
+    <% groups.forEach((group) => { %>
+      <h2><%= group.label %></h2>
+      <div class="card-grid">
+        <% group.items.forEach((item) => { %>
+          <a class="need-card" href="/besoins/<%= item.slug %>">
+            <h3><%= item.title %></h3>
+            <p><%= label(statuses, item.status) %></p>
+            <p>Quantité : <%= item.quantity || 'Non précisée' %></p>
+          </a>
+        <% }) %>
+      </div>
+    <% }) %>
+  </div>
+</section>

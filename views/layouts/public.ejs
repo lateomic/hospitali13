@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %></title>
+  <meta name="description" content="<%= description %>">
+  <link rel="canonical" href="<%= canonical %>">
+  <meta name="theme-color" content="#082344">
+  <meta name="robots" content="index, follow">
+  <meta property="og:title" content="<%= title %>">
+  <meta property="og:description" content="<%= description %>">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:url" content="<%= canonical %>">
+  <meta property="og:site_name" content="HOSPITALI'13">
+  <meta property="og:image" content="<%= typeof ogImage !== 'undefined' && ogImage ? ogImage : baseUrl + '/assets/og.png' %>">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/outfit-800.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/main.css">
+  <script type="application/ld+json"><%- jsonLd(organizationLd) %></script>
+  <% if (typeof crumbs !== 'undefined' && crumbs && crumbs.length) { %>
+  <script type="application/ld+json"><%- jsonLd(breadcrumbLd(crumbs)) %></script>
+  <% } %>
+</head>
+<body>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+  <%- include('../partials/banner') %>
+  <%- include('../partials/header') %>
+  <main id="contenu">
+    <div id="confirmation"><%- include('../partials/flash') %></div>
+    <%- body %>
+  </main>
+  <%- include('../partials/footer') %>
+  <script src="/js/main.js" defer></script>
+</body>
+</html>

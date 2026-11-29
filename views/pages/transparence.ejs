@@ -1,0 +1,34 @@
+<%- include('../partials/page-hero', { crumbs, kicker: 'Comptes et activité', heading: 'Bilan et transparence', lede: 'Objectifs prévisionnels, résultats constatés et éléments en attente de confirmation sont distingués.' }) %>
+<section class="section">
+  <div class="wrap">
+    <ul class="toc">
+      <li><span class="badge">Prévisionnel</span> organisation décrite, pas encore en service</li>
+      <li><span class="badge badge-ok">Réalisé</span> chiffre saisi par les responsables</li>
+      <li><span class="badge badge-wait">En attente</span> non confirmé, affiché « à venir »</li>
+    </ul>
+    <h2>Indicateurs</h2>
+    <div class="stat-grid">
+      <% indicatorOrder.forEach(([key, text]) => { const row = indicators.find((item) => item.key === key); const value = row && String(row.value || '').trim(); %>
+        <article class="stat">
+          <h3><%= text %></h3>
+          <strong><%= value || 'À venir' %></strong>
+          <% if (row && row.updated_at && value) { %><p>Mis à jour le <%= formatDate(row.updated_at) %></p><% } else { %><p class="pending">En attente de saisie.</p><% } %>
+        </article>
+      <% }) %>
+    </div>
+    <h2 class="stack-top">Documents</h2>
+    <% if (!groups.length) { %><p class="empty">Aucun document publié pour le moment : bilans d'activité, documents financiers, rapports d'impact et documents officiels apparaîtront ici.</p><% } %>
+    <% groups.forEach((group) => { %>
+      <h3><%= group.label %></h3>
+      <ul>
+        <% group.items.forEach((doc) => { %>
+          <li>
+            <%= doc.title %>
+            <% if (doc.file_path) { %> — <a href="/medias/<%= doc.file_path %>" download="<%= doc.original_name || 'document' %>">Télécharger</a><% } else { %><span class="pending"> — fichier à venir</span><% } %>
+            <% if (doc.description) { %><br><%= doc.description %><% } %>
+          </li>
+        <% }) %>
+      </ul>
+    <% }) %>
+  </div>
+</section>

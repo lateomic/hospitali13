@@ -1,0 +1,31 @@
+<%- include('../partials/page-hero', { crumbs, kicker: 'Alliance', heading: 'Associations et partenaires', lede: 'ESPOIR JEUNE13 et TEAM N\'JOY portent le projet au même titre. Les autres partenaires n\'apparaissent qu\'après confirmation.' }) %>
+<section class="section">
+  <div class="wrap">
+    <h2>Associations porteuses</h2>
+    <%- include('../partials/assoc-cards', { associations }) %>
+    <h2 class="stack-top">Partenaires</h2>
+    <p>Aucun logo n'est affiché sans une autorisation explicite. Un partenaire encore en attente de confirmation est signalé comme tel.</p>
+    <% if (!groups.length) { %>
+      <p class="empty">Aucun partenaire n'est publié pour le moment.</p>
+    <% } %>
+    <% groups.forEach((group) => { %>
+      <h3><%= group.label %></h3>
+      <div class="card-grid">
+        <% group.items.forEach((partner) => { %>
+          <article class="info-card">
+            <% if (partner.logo_authorized && partner.logo_path && partner.published) { %>
+              <img src="/medias/<%= partner.logo_path %>" alt="Logo <%= partner.name %>">
+            <% } else { %>
+              <p class="pending">Logo non affiché<%= partner.logo_path && !partner.logo_authorized ? ' : autorisation manquante' : '' %>.</p>
+            <% } %>
+            <h3><%= partner.name %></h3>
+            <% if (partner.status === 'en_attente') { %><p><span class="badge badge-wait">En attente de confirmation</span></p><% } %>
+            <% if (partner.status === 'confirme') { %><p><span class="badge badge-ok">Confirmé</span></p><% } %>
+            <% if (partner.description) { %><p><%= partner.description %></p><% } %>
+            <% if (partner.websiteSafe) { %><p><a href="<%= partner.websiteSafe %>" rel="noopener noreferrer">Site</a></p><% } %>
+          </article>
+        <% }) %>
+      </div>
+    <% }) %>
+  </div>
+</section>
